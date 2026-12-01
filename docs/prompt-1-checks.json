@@ -1,0 +1,43 @@
+{
+  "pages": [
+    {
+      "page": "bank-mcqs.html",
+      "missing": 0,
+      "duplicates": 0,
+      "lessons": 0,
+      "http": 200
+    },
+    {
+      "page": "bank.html",
+      "missing": 0,
+      "duplicates": 0,
+      "lessons": 28,
+      "http": 200
+    },
+    {
+      "page": "bcs.html",
+      "missing": 0,
+      "duplicates": 0,
+      "lessons": 1,
+      "http": 200
+    },
+    {
+      "page": "index.html",
+      "missing": 0,
+      "duplicates": 0,
+      "lessons": 0,
+      "http": 200
+    },
+    {
+      "page": "it.html",
+      "missing": 0,
+      "duplicates": 0,
+      "lessons": 6,
+      "http": 200
+    }
+  ],
+  "syntax_passes": 19,
+  "question_content_unchanged": true,
+  "browser_console": "Unverified: Edge GPU crash",
+  "progress_fixture": "PASS: restored saved keys and fresh completion update both cards for four duplicated lessons"
+}
