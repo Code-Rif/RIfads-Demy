@@ -2,86 +2,1141 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>My Smart Learning Platform
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnHub - Transform Your Future</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/background.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            overflow-x: hidden;
+        }
 
-    </title>
-    <link rel="stylesheet" href="style.css">
+        /* Navigation Bar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
 
+        .navbar.scrolled {
+            padding: 0.5rem 2rem;
+            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1f2937;
+            font-weight: 600;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #667eea;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #667eea;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-login, .btn-signup {
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .btn-login {
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .btn-login:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-signup {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-signup:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            margin-top: 80px;
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            animation: floatBadge 3s ease-in-out infinite;
+        }
+
+        @keyframes floatBadge {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            color: white;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-title .gradient-text {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: none;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.1rem, 2vw, 1.5rem);
+            color: white;
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-primary, .cta-secondary {
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .cta-primary {
+            background: white;
+            color: #667eea;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3);
+        }
+
+        .cta-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background: white;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: -4rem auto 0;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 10;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.05));
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            color: white;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: white;
+            font-weight: 500;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transition: left 0.4s ease;
+        }
+
+        .feature-card:hover::before {
+            left: 0;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 1rem;
+        }
+
+        .feature-desc {
+            color: #374151;
+            line-height: 1.6;
+            font-size: 1.05rem;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-category {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            background: #ede9fe;
+            color: #7c3aed;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .course-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-desc {
+            color: #374151;
+            font-size: 1.05rem;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .course-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .course-students {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #374151;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .course-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            color: #fbbf24;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: 6rem 2rem;
+            background: #f9fafb;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .review-text {
+            color: #374151;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            color: #667eea;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #6b7280;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: #1f2937;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .modal-subtitle {
+            color: #6b7280;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #1f2937;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #6b7280;
+        }
+
+        .form-footer a {
+            color: #667eea;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1f2937;
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hero-cta { flex-direction: column; }
+            .stats-section { grid-template-columns: 1fr 1fr; }
+        }
+    </style>
 </head>
 <body>
+    <!-- Animated Background -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="shape shape-4"></div>
+        <div class="shape shape-5"></div>
+    </div>
+    <div class="mesh-gradient"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
 
-    <h1>Welcome to My Learning Hub</h1>
-    <p>Your personal platform for IT, BCS & Bank Job Preparation</p>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <span>🎓</span>
+            <span>LearnHub</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <button class="btn-login" onclick="openModal('login')">Login</button>
+            <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+        </div>
+    </nav>
 
-    <hr>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span>⭐</span>
+                <span>Trusted by 50,000+ Students</span>
+            </div>
+            <h1 class="hero-title">
+                Learn Without Limits, <br>
+                <span class="gradient-text">Grow Without Boundaries</span>
+            </h1>
+            <p class="hero-subtitle">
+                Master BCS, Bank Jobs, and IT Skills with Bangladesh's most comprehensive learning platform. Expert-led courses, practice tests, and career guidance.
+            </p>
+            <div class="hero-cta">
+                <button class="cta-primary" onclick="openModal('signup')">
+                    <span>Start Learning Free</span>
+                    <span>→</span>
+                </button>
+                <button class="cta-secondary">
+                    <span>▶</span>
+                    <span>Watch Demo</span>
+                </button>
+            </div>
+        </div>
+    </section>
 
-    <h2>📚 Course Categories</h2>
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="stat-item">
+            <div class="stat-number">50K+</div>
+            <div class="stat-label">Active Students</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">200+</div>
+            <div class="stat-label">Expert Instructors</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">500+</div>
+            <div class="stat-label">Quality Courses</div>
+        </div>
+        <div class="stat-item">
+            <div class="stat-number">95%</div>
+            <div class="stat-label">Success Rate</div>
+        </div>
+    </section>
 
-   <ul>
-    <li><a href="it.html">💻 IT Courses</a></li>
-    <li><a href="bcs.html">🇧🇩 BCS Preparation</a></li>
-    <li><a href="bank.html">🏦 Bank Job Preparation</a></li>
-    <li>Full Stack Web Development – HTML, CSS, JS, Backend</li>
+    <!-- Features Section -->
+    <section class="features-section" id="features">
+        <div class="section-header">
+            <h2 class="section-title">Why Choose LearnHub?</h2>
+            <p class="section-subtitle">Everything you need to succeed in one platform</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📚</div>
+                <h3 class="feature-title">Expert-Led Courses</h3>
+                <p class="feature-desc">Learn from industry experts and top educators with years of teaching experience</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3 class="feature-title">Personalized Learning</h3>
+                <p class="feature-desc">AI-powered recommendations and custom learning paths tailored to your goals</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3 class="feature-title">Practice Tests</h3>
+                <p class="feature-desc">10,000+ MCQs, mock tests, and real exam simulations with instant feedback</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title">Learn Anywhere</h3>
+                <p class="feature-desc">Mobile app access to study on-the-go, offline downloads available</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3 class="feature-title">Certificates</h3>
+                <p class="feature-desc">Earn industry-recognized certificates to showcase your skills</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💬</div>
+                <h3 class="feature-title">Community Support</h3>
+                <p class="feature-desc">Connect with peers, join study groups, and get mentor guidance</p>
+            </div>
+        </div>
+    </section>
 
-</ul>
+    <!-- Courses Section -->
+    <section class="courses-section" id="courses">
+        <div class="section-header">
+            <h2 class="section-title" style="color: #1f2937;">Popular Courses</h2>
+            <p class="section-subtitle" style="color: #374151;">Start your learning journey today</p>
+        </div>
+        <div class="courses-grid">
+            <div class="course-card" onclick="location.href='bcs.html'">
+                <div class="course-image">🇧🇩</div>
+                <div class="course-content">
+                    <span class="course-category">BCS Preparation</span>
+                    <h3 class="course-title">Complete BCS Preparation</h3>
+                    <p class="course-desc">Comprehensive course covering Bangla, English, Math, GK, and all BCS subjects</p>
+                    <div class="course-footer">
+                        <div class="course-students">
+                            <span>👥</span>
+                            <span>12,450 students</span>
+                        </div>
+                        <div class="course-rating">
+                            <span>⭐</span>
+                            <span>4.8</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    <div id="content">
-    <h3>Select a category to view courses</h3>
-</div>
+            <div class="course-card" onclick="location.href='bank.html'">
+                <div class="course-image">🏦</div>
+                <div class="course-content">
+                    <span class="course-category">Bank Jobs</span>
+                    <h3 class="course-title">Bank Job Preparation</h3>
+                    <p class="course-desc">Master quantitative aptitude, reasoning, computer knowledge, and banking awareness</p>
+                    <div class="course-footer">
+                        <div class="course-students">
+                            <span>👥</span>
+                            <span>18,320 students</span>
+                        </div>
+                        <div class="course-rating">
+                            <span>⭐</span>
+                            <span>4.9</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
+            <div class="course-card" onclick="location.href='it.html'">
+                <div class="course-image">💻</div>
+                <div class="course-content">
+                    <span class="course-category">IT Courses</span>
+                    <h3 class="course-title">Full Stack Development</h3>
+                    <p class="course-desc">Learn HTML, CSS, JavaScript, React, Node.js, and build real-world projects</p>
+                    <div class="course-footer">
+                        <div class="course-students">
+                            <span>👥</span>
+                            <span>25,680 students</span>
+                        </div>
+                        <div class="course-rating">
+                            <span>⭐</span>
+                            <span>4.7</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    <p>More features coming soon...</p>
+    <!-- Student Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="section-header">
+            <h2 class="section-title" style="color: #1f2937;">What Our Students Say</h2>
+            <p class="section-subtitle" style="color: #374151;">Real success stories from real students</p>
+        </div>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <p class="review-text">"The IT courses are up-to-date and practical. I landed my first job after completing the web development track!"</p>
+                <div class="review-author">— Ayesha Rahman, Dhaka</div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"The BCS prep section is a goldmine. The mock tests and notes helped me crack the preliminary exam on my first try."</p>
+                <div class="review-author">— Md. Shakil, Chattogram</div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"Bank job model tests are very close to the real thing. The analytics and mistake tracking are super helpful."</p>
+                <div class="review-author">— Nusrat Jahan, Rajshahi</div>
+            </div>
+            <div class="review-card">
+                <p class="review-text">"I love the clean interface and the ability to study anywhere, anytime. Highly recommended!"</p>
+                <div class="review-author">— Tanvir Alam, Barisal</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">🎓 LearnHub</div>
+            <div class="footer-links">
+                <a href="#about">About Us</a>
+                <a href="#courses">Courses</a>
+                <a href="#blog">Blog</a>
+                <a href="#contact">Contact</a>
+                <a href="#careers">Careers</a>
+                <a href="#privacy">Privacy Policy</a>
+            </div>
+            <div class="footer-bottom">
+                © 2026 LearnHub. All rights reserved. Made with ❤️ in Bangladesh
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('login')">&times;</button>
+            <h2 class="modal-title">Welcome Back!</h2>
+            <p class="modal-subtitle">Login to continue your learning journey</p>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Enter your password" required>
+                </div>
+                <button type="submit" class="form-submit">Login</button>
+                <div class="form-footer">
+                    Don't have an account? <a onclick="switchModal('login', 'signup')">Sign up</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal('signup')">&times;</button>
+            <h2 class="modal-title">Join LearnHub</h2>
+            <p class="modal-subtitle">Create your account and start learning</p>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" class="form-input" placeholder="Enter your name" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" placeholder="Enter your email" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Create a password" required>
+                </div>
+                <button type="submit" class="form-submit">Sign Up</button>
+                <div class="form-footer">
+                    Already have an account? <a onclick="switchModal('signup', 'login')">Login</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/background.js"></script>
     <script>
-    const it = document.getElementById("it");
-    const bcs = document.getElementById("bcs");
-    const bank = document.getElementById("bank");
-    const content = document.getElementById("content");
+        // ===== AUTHENTICATION SYSTEM =====
+        // WARNING: This uses localStorage for DEMO purposes only
+        // For PRODUCTION, use a proper backend with:
+        // - Password hashing (bcrypt)
+        // - JWT tokens
+        // - Secure database (MongoDB, PostgreSQL, MySQL)
+        // - HTTPS encryption
 
-    it.addEventListener("click", function() {
-        content.innerHTML = `
-            <h3>💻 IT Courses</h3>
-            <ul>
-                <li>Web Development</li>
-                <li>Programming Basics</li>
-                <li>AI & Machine Learning</li>
-            </ul>
-        `;
-    });
+        // Initialize users array from localStorage
+        function getUsers() {
+            const users = localStorage.getItem('learnhub_users');
+            return users ? JSON.parse(users) : [];
+        }
 
-    bcs.addEventListener("click", function() {
-        content.innerHTML = `
-            <h3>🇧🇩 BCS Preparation</h3>
-            <ul>
-                <li>Bangla</li>
-                <li>English</li>
-                <li>General Knowledge</li>
-                <li>Math & Mental Ability</li>
-            </ul>
-        `;
-    });
+        function saveUsers(users) {
+            localStorage.setItem('learnhub_users', JSON.stringify(users));
+        }
 
-    bank.addEventListener("click", function() {
-        content.innerHTML = `
-            <h3>🏦 Bank Job Preparation</h3>
-            <ul>
-                <li>Quantitative Aptitude</li>
-                <li>Reasoning</li>
-                <li>Computer Knowledge</li>
-                <li>Model Tests</li>
-            </ul>
-        `;
-    });
-    const notes = document.getElementById("notes");
+        function getCurrentUser() {
+            const user = localStorage.getItem('learnhub_current_user');
+            return user ? JSON.parse(user) : null;
+        }
 
-notes.addEventListener("click", function() {
-    content.innerHTML = `
-        <h3>📖 My Notes</h3>
-        <p>Here I will store my personal study notes.</p>
-    `;
-});
+        function setCurrentUser(user) {
+            localStorage.setItem('learnhub_current_user', JSON.stringify(user));
+        }
 
-</script>
+        function logout() {
+            localStorage.removeItem('learnhub_current_user');
+            updateAuthUI();
+            alert('You have been logged out successfully!');
+        }
 
+        // Update UI based on authentication state
+        function updateAuthUI() {
+            const currentUser = getCurrentUser();
+            const authButtons = document.querySelector('.auth-buttons');
+            
+            if (currentUser) {
+                authButtons.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <span style="color: #667eea; font-weight: 700;">👋 ${currentUser.name}</span>
+                        <button class="btn-login" onclick="logout()">Logout</button>
+                    </div>
+                `;
+            } else {
+                authButtons.innerHTML = `
+                    <button class="btn-login" onclick="openModal('login')">Login</button>
+                    <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+                `;
+            }
+        }
 
+        // Modal Functions
+        function openModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            modal.classList.add('active');
+        }
+
+        function closeModal(type) {
+            const modal = document.getElementById(type + 'Modal');
+            modal.classList.remove('active');
+        }
+
+        function switchModal(from, to) {
+            closeModal(from);
+            setTimeout(() => openModal(to), 200);
+        }
+
+        // Close modal when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+
+        // Form Handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            
+            const email = event.target.querySelector('input[type="email"]').value.trim();
+            const password = event.target.querySelector('input[type="password"]').value;
+
+            // Validation
+            if (!email || !password) {
+                alert('⚠️ Please fill in all fields');
+                return;
+            }
+
+            // Check if user exists
+            const users = getUsers();
+            const user = users.find(u => u.email === email);
+
+            if (!user) {
+                alert('❌ User not found. Please sign up first.');
+                return;
+            }
+
+            // Check password (WARNING: Not secure in production!)
+            if (user.password !== password) {
+                alert('❌ Incorrect password. Please try again.');
+                return;
+            }
+
+            // Success - login user
+            setCurrentUser({
+                name: user.name,
+                email: user.email
+            });
+
+            alert(`✅ Welcome back, ${user.name}!`);
+            closeModal('login');
+            updateAuthUI();
+            event.target.reset();
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            
+            const name = event.target.querySelector('input[type="text"]').value.trim();
+            const email = event.target.querySelector('input[type="email"]').value.trim();
+            const password = event.target.querySelector('input[type="password"]').value;
+
+            // Validation
+            if (!name || !email || !password) {
+                alert('⚠️ Please fill in all fields');
+                return;
+            }
+
+            if (password.length < 6) {
+                alert('⚠️ Password must be at least 6 characters long');
+                return;
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('⚠️ Please enter a valid email address');
+                return;
+            }
+
+            // Check if user already exists
+            const users = getUsers();
+            if (users.find(u => u.email === email)) {
+                alert('❌ This email is already registered. Please login instead.');
+                return;
+            }
+
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                name: name,
+                email: email,
+                password: password, // WARNING: Never store plain passwords in production!
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            saveUsers(users);
+
+            // Auto-login after signup
+            setCurrentUser({
+                name: newUser.name,
+                email: newUser.email
+            });
+
+            alert(`✅ Account created successfully! Welcome, ${name}!`);
+            closeModal('signup');
+            updateAuthUI();
+            event.target.reset();
+        }
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Initialize UI on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            updateAuthUI();
+        });
+    </script>
 </body>
 </html>

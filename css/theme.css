@@ -1,0 +1,67 @@
+/* theme.css: Light/Dark theme support */
+body.dark {
+  --background: #0f172a;
+  --surface: #111827;
+  --text: #f9fafb;
+  --muted: #9ca3af;
+  --border: #1f2937;
+  --primary: #818cf8;
+  --accent: #38bdf8;
+}
+
+
+body {
+  transition: background 0.3s, color 0.3s;
+  background: linear-gradient(120deg, #f0abfc 0%, #818cf8 50%, #38bdf8 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: -10vh;
+  left: -10vw;
+  width: 120vw;
+  height: 120vh;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 30%, #f472b6 0%, transparent 60%),
+    radial-gradient(circle at 80% 20%, #818cf8 0%, transparent 60%),
+    radial-gradient(circle at 50% 80%, #38bdf8 0%, transparent 70%);
+  opacity: 0.35;
+  animation: bg-move 18s linear infinite alternate;
+}
+
+@keyframes bg-move {
+  0% {
+    filter: hue-rotate(0deg) blur(0px);
+    opacity: 0.35;
+  }
+  50% {
+    filter: hue-rotate(30deg) blur(2px);
+    opacity: 0.45;
+  }
+  100% {
+    filter: hue-rotate(-30deg) blur(0px);
+    opacity: 0.35;
+  }
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 4000;
+  box-shadow: var(--shadow);
+}
