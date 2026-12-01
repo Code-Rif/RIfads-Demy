@@ -4,14 +4,17 @@ import { bankLessonIds } from '../data/lessons.js';
 const lessons = bankLessonIds;
 
 function updateLessonStatus(id) {
-	const badge = document.getElementById(`badge-${id}`);
-	if (!badge) return;
-	if (localStorage.getItem(id) === 'done') {
-		badge.textContent = 'Done';
-		badge.className = 'badge done';
-		const lesson = document.getElementById(id);
-		if (lesson) lesson.classList.add('completed');
-	}
+	if (localStorage.getItem(id) !== 'done') return;
+	// Repeated lesson cards share their original saved-progress key.
+	const cards = document.querySelectorAll(`[id="${id}"], [data-progress-key="${id}"]`);
+	cards.forEach(lesson => {
+		lesson.classList.add('completed');
+		const badge = lesson.querySelector('.badge');
+		if (badge) {
+			badge.textContent = 'Done';
+			badge.className = 'badge done';
+		}
+	});
 }
 
 function updateProgress() {
