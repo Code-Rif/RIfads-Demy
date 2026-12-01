@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LearnHub - Transform Your Future</title>
+    <title>Anushilon | অনুশীলন — Learn. Practice. Progress.</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
@@ -670,8 +670,11 @@
             .stats-section { grid-template-columns: 1fr 1fr; }
         }
     </style>
+    <link rel="icon" type="image/svg+xml" href="assets/brand/mark.svg">
+    <link rel="stylesheet" href="css/anushilon.css">
+    <script src="js/ui/icons.js" defer></script>
 </head>
-<body>
+<body class="an-site an-index">
     <!-- Animated Background -->
     <div class="bg-shapes">
         <div class="shape shape-1"></div>
@@ -685,15 +688,12 @@
 
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo">
-            <span>🎓</span>
-            <span>LearnHub</span>
-        </div>
+        <a class="an-brand" href="index.html" aria-label="Anushilon home"><img src="assets/brand/mark.svg" width="42" height="42" alt=""><span>Anushilon<small lang="bn">অনুশীলন</small></span></a>
         <ul class="nav-links">
             <li><a href="#courses">Courses</a></li>
             <li><a href="#features">Features</a></li>
             <li><a href="#reviews">Reviews</a></li>
-            <li><a href="#about">About</a></li>
+            <li><a href="#features">About</a></li>
         </ul>
         <div class="auth-buttons">
             <button class="btn-login" onclick="openModal('login')">Login</button>
@@ -702,86 +702,44 @@
     </nav>
 
     <!-- Hero Section -->
-    <section class="hero-section">
-        <div class="hero-content">
-            <div class="hero-badge">
-                <span>⭐</span>
-                <span>Trusted by 50,000+ Students</span>
-            </div>
-            <h1 class="hero-title">
-                Learn Without Limits, <br>
-                <span class="gradient-text">Grow Without Boundaries</span>
-            </h1>
-            <p class="hero-subtitle">
-                Master BCS, Bank Jobs, and IT Skills with Bangladesh's most comprehensive learning platform. Expert-led courses, practice tests, and career guidance.
-            </p>
-            <div class="hero-cta">
-                <button class="cta-primary" onclick="openModal('signup')">
-                    <span>Start Learning Free</span>
-                    <span>→</span>
-                </button>
-                <button class="cta-secondary">
-                    <span>▶</span>
-                    <span>Watch Demo</span>
-                </button>
-            </div>
-        </div>
-    </section>
-
+<section class="an-hero an-hero-home"><div class="an-hero-copy"><div class="an-eyebrow"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> YOUR NEXT CHAPTER STARTS HERE</div><h1>Small steps.<br><em>Stronger possibilities.</em></h1><p>BCS, bank exams, and technology skills. Build your knowledge, practise with purpose, and make a little progress every day.</p><div class="an-hero-actions"><a class="an-button" href="#courses">Explore learning paths</a><span class="an-hero-note">Learn. Practice. Progress.</span></div></div><div class="an-hero-art"><img src="assets/brand/study.svg" width="560" height="460" alt="Illustration of a practice workbook, completed questions and a progress chart"><div class="an-art-caption"><span>THE ANUSHILON WAY</span><strong lang="bn">প্রতিদিন একটু এগিয়ে।</strong></div></div></section>
     <!-- Stats Section -->
-    <section class="stats-section">
-        <div class="stat-item">
-            <div class="stat-number">50K+</div>
-            <div class="stat-label">Active Students</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">200+</div>
-            <div class="stat-label">Expert Instructors</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">500+</div>
-            <div class="stat-label">Quality Courses</div>
-        </div>
-        <div class="stat-item">
-            <div class="stat-number">95%</div>
-            <div class="stat-label">Success Rate</div>
-        </div>
-    </section>
+    <section class="stats-section" aria-label="Learning at Anushilon"><div class="stat-item"><div class="stat-number">03</div><div class="stat-label">Learning paths</div></div><div class="stat-item"><div class="stat-number">354</div><div class="stat-label">Bank practice questions</div></div><div class="stat-item"><div class="stat-number">16</div><div class="stat-label">Bank question topics</div></div><div class="stat-item"><div class="stat-number">Your pace</div><div class="stat-label">Your learning journey</div></div></section>
 
     <!-- Features Section -->
     <section class="features-section" id="features">
         <div class="section-header">
-            <h2 class="section-title">Why Choose LearnHub?</h2>
+            <h2 class="section-title">Why Choose Anushilon?</h2>
             <p class="section-subtitle">Everything you need to succeed in one platform</p>
         </div>
         <div class="features-grid">
             <div class="feature-card">
-                <div class="feature-icon">📚</div>
+                <div class="feature-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg></div>
                 <h3 class="feature-title">Expert-Led Courses</h3>
                 <p class="feature-desc">Learn from industry experts and top educators with years of teaching experience</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">🎯</div>
+                <div class="feature-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#spark"></use></svg></div>
                 <h3 class="feature-title">Personalized Learning</h3>
                 <p class="feature-desc">AI-powered recommendations and custom learning paths tailored to your goals</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">✅</div>
+                <div class="feature-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg></div>
                 <h3 class="feature-title">Practice Tests</h3>
                 <p class="feature-desc">10,000+ MCQs, mock tests, and real exam simulations with instant feedback</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">📱</div>
+                <div class="feature-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#phone"></use></svg></div>
                 <h3 class="feature-title">Learn Anywhere</h3>
                 <p class="feature-desc">Mobile app access to study on-the-go, offline downloads available</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">🏆</div>
+                <div class="feature-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#award"></use></svg></div>
                 <h3 class="feature-title">Certificates</h3>
                 <p class="feature-desc">Earn industry-recognized certificates to showcase your skills</p>
             </div>
             <div class="feature-card">
-                <div class="feature-icon">💬</div>
+                <div class="feature-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#chat"></use></svg></div>
                 <h3 class="feature-title">Community Support</h3>
                 <p class="feature-desc">Connect with peers, join study groups, and get mentor guidance</p>
             </div>
@@ -796,18 +754,18 @@
         </div>
         <div class="courses-grid">
             <div class="course-card" onclick="location.href='bcs.html'">
-                <div class="course-image">🇧🇩</div>
+                <div class="course-image an-course-banner"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#bank"></use></svg><span><small>PUBLIC SERVICE</small>BCS</span><div class="an-banner-orbit"></div></div>
                 <div class="course-content">
                     <span class="course-category">BCS Preparation</span>
                     <h3 class="course-title">Complete BCS Preparation</h3>
                     <p class="course-desc">Comprehensive course covering Bangla, English, Math, GK, and all BCS subjects</p>
                     <div class="course-footer">
                         <div class="course-students">
-                            <span>👥</span>
+                            <span><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#users"></use></svg></span>
                             <span>12,450 students</span>
                         </div>
                         <div class="course-rating">
-                            <span>⭐</span>
+                            <span><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#star"></use></svg></span>
                             <span>4.8</span>
                         </div>
                     </div>
@@ -815,18 +773,18 @@
             </div>
 
             <div class="course-card" onclick="location.href='bank.html'">
-                <div class="course-image">🏦</div>
+                <div class="course-image an-course-banner"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#chart"></use></svg><span><small>CAREER PREPARATION</small>Bank</span><div class="an-banner-orbit"></div></div>
                 <div class="course-content">
                     <span class="course-category">Bank Jobs</span>
                     <h3 class="course-title">Bank Job Preparation</h3>
                     <p class="course-desc">Master quantitative aptitude, reasoning, computer knowledge, and banking awareness</p>
                     <div class="course-footer">
                         <div class="course-students">
-                            <span>👥</span>
+                            <span><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#users"></use></svg></span>
                             <span>18,320 students</span>
                         </div>
                         <div class="course-rating">
-                            <span>⭐</span>
+                            <span><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#star"></use></svg></span>
                             <span>4.9</span>
                         </div>
                     </div>
@@ -834,18 +792,18 @@
             </div>
 
             <div class="course-card" onclick="location.href='it.html'">
-                <div class="course-image">💻</div>
+                <div class="course-image an-course-banner"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#code"></use></svg><span><small>BUILD YOUR SKILLS</small>IT skills</span><div class="an-banner-orbit"></div></div>
                 <div class="course-content">
                     <span class="course-category">IT Courses</span>
                     <h3 class="course-title">Full Stack Development</h3>
                     <p class="course-desc">Learn HTML, CSS, JavaScript, React, Node.js, and build real-world projects</p>
                     <div class="course-footer">
                         <div class="course-students">
-                            <span>👥</span>
+                            <span><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#users"></use></svg></span>
                             <span>25,680 students</span>
                         </div>
                         <div class="course-rating">
-                            <span>⭐</span>
+                            <span><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#star"></use></svg></span>
                             <span>4.7</span>
                         </div>
                     </div>
@@ -883,9 +841,9 @@
     <!-- Footer -->
     <footer class="footer">
         <div class="footer-content">
-            <div class="footer-logo">🎓 LearnHub</div>
+            <div class="footer-logo"><a class="an-brand" href="index.html" aria-label="Anushilon home"><img src="assets/brand/mark.svg" width="42" height="42" alt=""><span>Anushilon<small lang="bn">অনুশীলন</small></span></a></div>
             <div class="footer-links">
-                <a href="#about">About Us</a>
+                <a href="#features">About Us</a>
                 <a href="#courses">Courses</a>
                 <a href="#blog">Blog</a>
                 <a href="#contact">Contact</a>
@@ -893,7 +851,7 @@
                 <a href="#privacy">Privacy Policy</a>
             </div>
             <div class="footer-bottom">
-                © 2026 LearnHub. All rights reserved. Made with ❤️ in Bangladesh
+                © 2026 Anushilon. All rights reserved. Made with <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#heart"></use></svg> in Bangladesh
             </div>
         </div>
     </footer>
@@ -925,7 +883,7 @@
     <div class="modal" id="signupModal">
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal('signup')">&times;</button>
-            <h2 class="modal-title">Join LearnHub</h2>
+            <h2 class="modal-title">Join Anushilon</h2>
             <p class="modal-subtitle">Create your account and start learning</p>
             <form onsubmit="handleSignup(event)">
                 <div class="form-group">

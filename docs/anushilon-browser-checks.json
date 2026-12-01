@@ -1,0 +1,92 @@
+[
+  {
+    "page": "index.html",
+    "width": 1280,
+    "dom": "{\"title\":\"Anushilon | অনুশীলন — Learn. Practice. Progress.\",\"width\":1280,\"scrollWidth\":1265,\"hero\":true,\"icons\":17,\"lessons\":0,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "bank.html",
+    "width": 1280,
+    "dom": "{\"title\":\"Bank Job Preparation | Anushilon — অনুশীলন\",\"width\":1280,\"scrollWidth\":1280,\"hero\":false,\"icons\":0,\"lessons\":0,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "BLOCKED: browser-installed content blocker replaces page body",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "it.html",
+    "width": 1280,
+    "dom": "{\"title\":\"IT Courses - Learn Technology | Anushilon — অনুশীলন\",\"width\":1280,\"scrollWidth\":1265,\"hero\":true,\"icons\":39,\"lessons\":6,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "bcs.html",
+    "width": 1280,
+    "dom": "{\"title\":\"BCS Preparation | Anushilon — অনুশীলন\",\"width\":1280,\"scrollWidth\":1265,\"hero\":true,\"icons\":5,\"lessons\":1,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "bank-mcqs.html",
+    "width": 1280,
+    "dom": "{\"title\":\"Bank MCQs by Video | Anushilon — অনুশীলন\",\"width\":1280,\"scrollWidth\":1265,\"hero\":true,\"icons\":2,\"lessons\":0,\"questions\":98}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "index.html",
+    "width": 360,
+    "dom": "{\"title\":\"Anushilon | অনুশীলন — Learn. Practice. Progress.\",\"width\":360,\"scrollWidth\":345,\"hero\":true,\"icons\":17,\"lessons\":0,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "bank.html",
+    "width": 360,
+    "dom": "{\"title\":\"Bank Job Preparation | Anushilon — অনুশীলন\",\"width\":360,\"scrollWidth\":360,\"hero\":false,\"icons\":0,\"lessons\":0,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "BLOCKED: browser-installed content blocker replaces page body",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "it.html",
+    "width": 360,
+    "dom": "{\"title\":\"IT Courses - Learn Technology | Anushilon — অনুশীলন\",\"width\":360,\"scrollWidth\":345,\"hero\":true,\"icons\":39,\"lessons\":6,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "bcs.html",
+    "width": 360,
+    "dom": "{\"title\":\"BCS Preparation | Anushilon — অনুশীলন\",\"width\":360,\"scrollWidth\":345,\"hero\":true,\"icons\":5,\"lessons\":1,\"questions\":0}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  },
+  {
+    "page": "bank-mcqs.html",
+    "width": 360,
+    "dom": "{\"title\":\"Bank MCQs by Video | Anushilon — অনুশীলন\",\"width\":360,\"scrollWidth\":345,\"hero\":true,\"icons\":2,\"lessons\":0,\"questions\":98}",
+    "errors": [],
+    "localErrors": [],
+    "status": "PASS: rendered, no horizontal overflow or observed JS exceptions",
+    "verification_scope": "Local presentation check; YouTube embeds blocked during preview; external content not verified"
+  }
+]

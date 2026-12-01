@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bank Job Preparation</title>
+    <title>Bank Job Preparation | Anushilon — অনুশীলন</title>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/components.css">
@@ -13,23 +13,14 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <link rel="icon" type="image/svg+xml" href="assets/brand/mark.svg">
+    <link rel="stylesheet" href="css/anushilon.css">
+    <script src="js/ui/icons.js" defer></script>
 </head>
-<body>
-    <button class="theme-toggle" aria-label="Toggle theme" onclick="toggleTheme()">🌙</button>
+<body class="an-site an-bank">
+    <button class="theme-toggle" aria-label="Switch light and dark theme" onclick="toggleTheme()"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#moon"></use></svg></button>
 
-    <div class="hero">
-        <div class="hero-illustration">🏦</div>
-        <div class="hero-illustration-left">💼</div>
-        <div class="hero-content">
-            <h1>🏦 Bank Job Preparation</h1>
-            <p>Smart, exam-focused prep for Bangladesh Bank, Sonali, Agrani, Janata, Rupali, Islami Bank, and private banks.</p>
-            <div class="hero-badge">
-                <span>⭐</span>
-                <span>10,000+ Students Enrolled</span>
-            </div>
-        </div>
-    </div>
-
+<header class="an-header"><a class="an-brand" href="index.html" aria-label="Anushilon home"><img src="assets/brand/mark.svg" width="42" height="42" alt=""><span>Anushilon<small lang="bn">অনুশীলন</small></span></a><nav aria-label="Courses"><a href="bcs.html">BCS</a><a href="bank.html">Bank</a><a href="it.html">IT Skills</a></nav><a class="an-nav-cta" href="bank-mcqs.html">Practice library</a></header><section class="an-hero an-hero-bank"><div class="an-hero-copy"><div class="an-eyebrow"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> BANK JOB PREPARATION</div><h1>Prepare with purpose.<br><em>Practise with confidence.</em></h1><p>Focused lessons and question practice for Bangladesh Bank, public banks, and private bank exams.</p><div class="an-hero-actions"><a class="an-button" href="#quant">Explore lessons</a><span class="an-hero-note">Learn. Practice. Progress.</span></div></div><div class="an-hero-art"><img src="assets/brand/study.svg" width="560" height="460" alt="Illustration of a practice workbook, completed questions and a progress chart"><div class="an-art-caption"><span>THE ANUSHILON WAY</span><strong lang="bn">প্রতিদিন একটু এগিয়ে।</strong></div></div></section>
     <div class="search-wrap">
         <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke="#6366f1" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
@@ -39,24 +30,24 @@
 
     <div class="stats">
         <div class="card">
-            <small>📚 Total Lessons</small>
+            <small><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> Total Lessons</small>
             <h3 id="totalLessons">25</h3>
-            <div class="card-icon">📖</div>
+            <div class="card-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg></div>
         </div>
         <div class="card">
-            <small>✅ Completed</small>
+            <small><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Completed</small>
             <h3 id="completedLessons">0</h3>
-            <div class="card-icon">🎯</div>
+            <div class="card-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#spark"></use></svg></div>
         </div>
         <div class="card">
-            <small>📊 Progress</small>
+            <small><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#chart"></use></svg> Progress</small>
             <h3 id="progressPercent">0%</h3>
-            <div class="card-icon">📈</div>
+            <div class="card-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#chart"></use></svg></div>
         </div>
         <div class="card">
-            <small>⚠️ Weak Areas</small>
+            <small><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#alert"></use></svg> Weak Areas</small>
             <h3 id="weakAreas">—</h3>
-            <div class="card-icon">💡</div>
+            <div class="card-icon"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#bulb"></use></svg></div>
         </div>
     </div>
 
@@ -67,14 +58,14 @@
     </div>
 
     <div class="carousel">
-        <h2>🔥 Focus Tracks</h2>
-        <button class="c-btn prev" aria-label="Previous slide">❮</button>
+        <h2><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#spark"></use></svg> Focus Tracks</h2>
+        <button class="c-btn prev" aria-label="Previous slide"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#left"></use></svg></button>
         <div class="carousel-window">
             <div class="carousel-track" id="carouselTrack">
                 <div class="slide">
                     <div>
                         <div class="slide-head">
-                            <div class="icon" style="background: linear-gradient(135deg,#0ea5e9,#2563eb);">📊</div>
+                            <div class="icon" style="background: linear-gradient(135deg,#0ea5e9,#2563eb);"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#chart"></use></svg></div>
                             <div class="slide-body">
                                 <h3>বাংলা ব্যাকরণ</h3>
                                 <p>বাক্য প্রকরণ, সন্ধি, সমাস, কারক, প্রকৃতি-প্রত্যয় ইত্যাদি।</p>
@@ -83,26 +74,13 @@
                         <p>Daily drills, grammar rules, and question-pattern recognition for BB exams.</p>
                     </div>
                     <div class="slide-media" aria-hidden="true">
-                        <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
-                                    <stop offset="0" stop-color="#60a5fa"/>
-                                    <stop offset="1" stop-color="#a855f7"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="420" height="200" rx="24" fill="#e0f2fe"/>
-                            <rect x="26" y="26" width="368" height="148" rx="22" fill="url(#g1)" opacity="0.15"/>
-                            <circle cx="80" cy="70" r="34" fill="#3b82f6"/>
-                            <rect x="140" y="52" width="220" height="18" rx="9" fill="#93c5fd"/>
-                            <rect x="140" y="82" width="180" height="12" rx="6" fill="#bfdbfe"/>
-                            <rect x="60" y="120" width="300" height="14" rx="7" fill="#7dd3fc"/>
-                        </svg>
+                        <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg>
                     </div>
                 </div>
                 <div class="slide">
                     <div>
                         <div class="slide-head">
-                            <div class="icon" style="background: linear-gradient(135deg,#22c55e,#16a34a);">🧠</div>
+                            <div class="icon" style="background: linear-gradient(135deg,#22c55e,#16a34a);"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#bulb"></use></svg></div>
                             <div class="slide-body">
                                 <h3>Reasoning Power</h3>
                                 <p>Series, Seating, Blood Relations, Coding-Decoding mini-sprints.</p>
@@ -111,26 +89,13 @@
                         <p>Speed practice with timer-based sets and pattern spotting tips.</p>
                     </div>
                     <div class="slide-media" aria-hidden="true">
-                        <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
-                                    <stop offset="0" stop-color="#22c55e"/>
-                                    <stop offset="1" stop-color="#14b8a6"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="420" height="200" rx="24" fill="#dcfce7"/>
-                            <rect x="26" y="26" width="368" height="148" rx="22" fill="url(#g2)" opacity="0.18"/>
-                            <rect x="36" y="46" width="90" height="90" rx="18" fill="#22c55e"/>
-                            <circle cx="200" cy="90" r="34" fill="#86efac"/>
-                            <rect x="250" y="62" width="120" height="14" rx="7" fill="#4ade80"/>
-                            <rect x="250" y="86" width="90" height="12" rx="6" fill="#bbf7d0"/>
-                        </svg>
+                        <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg>
                     </div>
                 </div>
                 <div class="slide">
                     <div>
                         <div class="slide-head">
-                            <div class="icon" style="background: linear-gradient(135deg,#f97316,#ea580c);">💻</div>
+                            <div class="icon" style="background: linear-gradient(135deg,#f97316,#ea580c);"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#code"></use></svg></div>
                             <div class="slide-body">
                                 <h3>Computer Essentials</h3>
                                 <p>MS Office tricks, networking basics, exam-shortcut notes.</p>
@@ -139,26 +104,13 @@
                         <p>Shortcuts, cybersecurity basics, and high-yield exam nuggets.</p>
                     </div>
                     <div class="slide-media" aria-hidden="true">
-                        <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="g3" x1="0" x2="1" y1="0" y2="1">
-                                    <stop offset="0" stop-color="#fb923c"/>
-                                    <stop offset="1" stop-color="#f97316"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="420" height="200" rx="24" fill="#ffedd5"/>
-                            <rect x="26" y="26" width="368" height="148" rx="22" fill="url(#g3)" opacity="0.2"/>
-                            <rect x="52" y="50" width="280" height="96" rx="18" fill="#fb923c"/>
-                            <rect x="80" y="70" width="150" height="14" rx="7" fill="#fdba74"/>
-                            <rect x="80" y="94" width="200" height="12" rx="6" fill="#fed7aa"/>
-                            <circle cx="300" cy="98" r="18" fill="#f97316"/>
-                        </svg>
+                        <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg>
                     </div>
                 </div>
                 <div class="slide">
                     <div>
                         <div class="slide-head">
-                            <div class="icon" style="background: linear-gradient(135deg,#a855f7,#7c3aed);">🇧🇩</div>
+                            <div class="icon" style="background: linear-gradient(135deg,#a855f7,#7c3aed);"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#bank"></use></svg></div>
                             <div class="slide-body">
                                 <h3>Banking Awareness</h3>
                                 <p>Bangladesh economy, BB functions, latest financial news.</p>
@@ -167,34 +119,21 @@
                         <p>Latest monetary policy, KYC, CRR/SLR and current affairs.</p>
                     </div>
                     <div class="slide-media" aria-hidden="true">
-                        <svg viewBox="0 0 420 200" xmlns="http://www.w3.org/2000/svg">
-                            <defs>
-                                <linearGradient id="g4" x1="0" x2="1" y1="0" y2="1">
-                                    <stop offset="0" stop-color="#8b5cf6"/>
-                                    <stop offset="1" stop-color="#6366f1"/>
-                                </linearGradient>
-                            </defs>
-                            <rect width="420" height="200" rx="24" fill="#ede9fe"/>
-                            <rect x="26" y="26" width="368" height="148" rx="22" fill="url(#g4)" opacity="0.2"/>
-                            <rect x="54" y="54" width="300" height="92" rx="18" fill="#8b5cf6"/>
-                            <rect x="90" y="78" width="200" height="14" rx="7" fill="#c4b5fd"/>
-                            <rect x="90" y="104" width="140" height="12" rx="6" fill="#ddd6fe"/>
-                            <circle cx="310" cy="106" r="16" fill="#7c3aed"/>
-                        </svg>
+                        <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg>
                     </div>
                 </div>
             </div>
         </div>
-        <button class="c-btn next" aria-label="Next slide">❯</button>
+        <button class="c-btn next" aria-label="Next slide"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#right"></use></svg></button>
         <!-- Dots will be created dynamically by Carousel class -->
     </div>
 
     <div class="module-tabs">
-        <button class="active" onclick="showModule('quant', this)">� বাংলা ব্যাকরণ</button>
-        <button onclick="showModule('reasoning', this)">🧠 Reasoning Ability</button>
-        <button onclick="showModule('computer', this)">💻 Computer Knowledge</button>
-        <button onclick="showModule('english', this)">📖 English</button>
-        <button onclick="showModule('gk', this)">🇧🇩 Banking Awareness</button>
+        <button class="active" onclick="showModule('quant', this)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> বাংলা ব্যাকরণ</button>
+        <button onclick="showModule('reasoning', this)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#bulb"></use></svg> Reasoning Ability</button>
+        <button onclick="showModule('computer', this)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#code"></use></svg> Computer Knowledge</button>
+        <button onclick="showModule('english', this)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> English</button>
+        <button onclick="showModule('gk', this)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#bank"></use></svg> Banking Awareness</button>
     </div>
 
     <div class="module active" id="quant">
@@ -202,7 +141,7 @@
             <h3>বাক্য ও বাক্য প্রকরণ <span class="badge pending" id="badge-lesson-number-system">Pending</span> <span class="topic-tag">Bangladesh Bank</span></h3>
             
             <!-- Video 1 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 10px 0 5px 0;">📹 Video 1 — শব্দের শ্রেণিবিভাগ</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 10px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 1 — শব্দের শ্রেণিবিভাগ</p>
             <div class="video-box">
                 <iframe 
                     src="https://www.youtube.com/embed/vmCo_dvxrGQ?si=s5W7YrWuloFV7w_t&enablejsapi=1&rel=0&fs=1"
@@ -216,13 +155,13 @@
             </div>
             <div class="notes">শব্দের শ্রেণিবিভাগ: গঠন অনুসারে (মৌলিক ও সাধিত), অর্থ অনুসারে (যৌগিক, রূঢ়ি ও যোগরূঢ়), উৎপত্তি অনুসারে (তৎসম, অর্ধতৎসম, তদ্ভব, দেশি, বিদেশি)।</div>
             <div class="actions">
-                <a class="btn download" href="file:///E:/BANK%20JOB%20PREP/Bangla%20Grammar%2001/Pdf/%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6%E0%A7%87%E0%A6%B0_%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A3%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%97_%E0%A7%A6%E0%A7%A7_edited_Copy.pdf" download>📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('শব্দের শ্রেণিবিভাগ',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="file:///E:/BANK%20JOB%20PREP/Bangla%20Grammar%2001/Pdf/%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6%E0%A7%87%E0%A6%B0_%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A3%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%97_%E0%A7%A6%E0%A7%A7_edited_Copy.pdf" download><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('শব্দের শ্রেণিবিভাগ',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 2 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 2 — বাংলা ব্যাকরণ (পর্ব 2)</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 2 — বাংলা ব্যাকরণ (পর্ব 2)</p>
             <div class="video-box">
                 <iframe
                     src="https://www.youtube.com/embed/tdtXCoki62g?si=89WmMK60Q1gTuMo5&enablejsapi=1&rel=0&fs=1"
@@ -235,13 +174,13 @@
                 </iframe>
             </div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/1kelX2geQzYYA82WPR4x5k09Ywk0ELtAR/view?usp=drive_link" target="_blank" rel="noopener">📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('Lecture 2',60)">▶ MCQ (60)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/1kelX2geQzYYA82WPR4x5k09Ywk0ELtAR/view?usp=drive_link" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('Lecture 2',60)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (60)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 3 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 3 — ধ্বনি ও বর্ণ</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 3 — ধ্বনি ও বর্ণ</p>
             <div class="video-box">
                 <iframe
                     src="https://www.youtube.com/embed/ub19iT6KvZw?si=pe9fut74WkL4WfXu"
@@ -255,13 +194,13 @@
             </div>
             <div class="notes">ধ্বনি ও বর্ণ: স্বরধ্বনি/ব্যঞ্জনধ্বনি, উচ্চারণ ও উচ্চারণস্থান, মৌখিক ও নাসিক্য ধ্বনি, যুক্তবর্ণ গঠনের নিয়ম, বাংলা বর্ণমালার ক্রম ও বৈশিষ্ট্য, উচ্চারণভিত্তিক বানান টিপস।</div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/10qjpHNp6GcMWjvqUhH8RztzMsS4Ra08M/view?usp=sharing" target="_blank" rel="noopener">📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('ধ্বনি ও বর্ণ',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/10qjpHNp6GcMWjvqUhH8RztzMsS4Ra08M/view?usp=sharing" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('ধ্বনি ও বর্ণ',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 4 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 4 — সন্ধি</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 4 — সন্ধি</p>
             <div class="video-box">
                 <iframe 
                     src="https://www.youtube.com/embed/e9J1Z4TpvLo?si=fklr-18ItmLDjsVk&enablejsapi=1&rel=0&fs=1"
@@ -275,13 +214,13 @@
             </div>
             <div class="notes">সন্ধি— সংযোগ ও রূপান্তরের নিয়মাবলি।</div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/1cfF-04Xo5YhIIk6Wdn_q4ghrLty7iHka/view?usp=sharing" target="_blank" rel="noopener">📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('সন্ধি',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/1cfF-04Xo5YhIIk6Wdn_q4ghrLty7iHka/view?usp=sharing" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('সন্ধি',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 5 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 5 — সমাস ও প্রয়োগ</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 5 — সমাস ও প্রয়োগ</p>
             <div class="video-box">
                 <iframe
                     src="https://www.youtube.com/embed/AAbIS1CBWQo?si=1nq2bX_QoUv0Ii5Y"
@@ -295,13 +234,13 @@
             </div>
             <div class="notes">সমাস ও প্রয়োগ: দ্বন্দ্ব, বহুব্রীহি, তৎপুরুষ, অব্যয়ী ভাব সমাসের গঠন, বিকল্প বিচ্ছেদ কৌশল, ব্যাংক পরীক্ষায় সাধারণ ট্র্যাপ, দ্রুত সমাস শনাক্তের সূচক শব্দ।</div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/1ZZKsPKPgARwE3VFDIutBQm4W2oHLgGcE/view?usp=sharing" target="_blank" rel="noopener">📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('সমাস ও প্রয়োগ',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/1ZZKsPKPgARwE3VFDIutBQm4W2oHLgGcE/view?usp=sharing" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('সমাস ও প্রয়োগ',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 6 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 6 — সমাস ও প্রয়োগ 2</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 6 — সমাস ও প্রয়োগ 2</p>
             <div class="video-box">
                 <iframe
                     src="https://www.youtube.com/embed/MGxgLl_HqF8?si=655lSCYsRp3ujeBt"
@@ -315,13 +254,13 @@
             </div>
             <div class="notes">বাগধারা ও প্রবাদ (আপডেট): অর্থ-ব্যঞ্জনা, প্রাসঙ্গিক প্রয়োগ, সদ্য যুক্ত বাগধারা, ভুল সমার্থক ফাঁদ থেকে বাঁচার টিপস, এবং নতুন PDF এর সঙ্গে মিলিয়ে অনুশীলন।</div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/103v9X-lIkunha48QsHo0qvUdkCPGg5q9/view?usp=sharing" target="_blank" rel="noopener">📥 PDF নোটস (আপডেট)</a>
-                <button class="btn primary" disabled style="opacity:0.65; cursor:not-allowed;">▶ MCQ (Coming Soon)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/103v9X-lIkunha48QsHo0qvUdkCPGg5q9/view?usp=sharing" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস (আপডেট)</a>
+                <button class="btn primary" disabled style="opacity:0.65; cursor:not-allowed;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (Coming Soon)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 7 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 7 — প্রকৃতি ও প্রত্যয় (Fucking Hard)</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 7 — প্রকৃতি ও প্রত্যয় (Fucking Hard)</p>
             <div class="video-box">
                 <iframe
                     src="https://www.youtube.com/embed/hVfrUYQjrCI?si=HBNUIcpt1hYQ80Pz"
@@ -335,13 +274,13 @@
             </div>
             <div class="notes">বাগধারা ও প্রবাদ: অর্থ, প্রয়োগ, সমার্থক/বিরোধী ফাঁদ, পরীক্ষায় বারবার আসা উদাহরণ, দ্রুত মনে রাখার কৌশল।</div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/1W223M2MNg0VB7S6ZMGRTAO2SgavqdR3l/view?usp=sharing" target="_blank" rel="noopener">📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('প্রকৃতি ও প্রত্যয়',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/1W223M2MNg0VB7S6ZMGRTAO2SgavqdR3l/view?usp=sharing" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('প্রকৃতি ও প্রত্যয়',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 8 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 8 — New Lesson</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 8 — New Lesson</p>
             <div class="video-box">
                 <iframe
                     src="https://www.youtube.com/embed/32A--eMRj-E?si=H_0XdsEcpHDsnaRY"
@@ -355,13 +294,13 @@
             </div>
             <div class="notes">(নতুন ভিডিও) বিষয়: শীঘ্রই যোগ করুন। সংক্ষিপ্ত সারাংশ ও মূল পয়েন্ট এখানে আপডেট করুন।</div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/1KZiXSkDLtN-0W20zweaNU_mRwWyynFXW/view?usp=sharing" target="_blank" rel="noopener">📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('প্রকৃতি ও প্রত্যয়',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/1KZiXSkDLtN-0W20zweaNU_mRwWyynFXW/view?usp=sharing" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('প্রকৃতি ও প্রত্যয়',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
 
             <!-- Video 9 -->
-            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;">📹 Video 9 — পদ প্রকরণ</p>
+            <p style="font-weight: bold; color: #0ea5e9; margin: 16px 0 5px 0;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> Video 9 — পদ প্রকরণ</p>
             <div class="video-box">
                 <iframe
                     src="https://www.youtube.com/embed/CcuqxIVtx3U?si=SjWO1AuNx2GXhYEU"
@@ -375,9 +314,9 @@
             </div>
             <div class="notes">পদ প্রকরণ: পদ ও পদরূপ, কারক-চিহ্ন, বিভক্তি ও প্রয়োগের মূল নিয়ম— ব্যাংক পরীক্ষায় যে অংশগুলো বারবার আসে তার সংক্ষিপ্ত ধারণা।</div>
             <div class="actions">
-                <a class="btn download" href="https://drive.google.com/file/d/1JugzwosTWjJIQ-WGKqbqcfGLvn6jP6LG/view?usp=sharing" target="_blank" rel="noopener">📥 PDF নোটস</a>
-                <button class="btn primary" onclick="startMCQ('পদ প্রকরণ',30)">▶ MCQ (30)</button>
-                <button class="btn success" onclick="markComplete('lesson-number-system')">✔ Mark Done</button>
+                <a class="btn download" href="https://drive.google.com/file/d/1JugzwosTWjJIQ-WGKqbqcfGLvn6jP6LG/view?usp=sharing" target="_blank" rel="noopener"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <button class="btn primary" onclick="startMCQ('পদ প্রকরণ',30)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (30)</button>
+                <button class="btn success" onclick="markComplete('lesson-number-system')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-percentage">
@@ -385,9 +324,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Percent to fraction, successive %, bank-style word problems.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Percentage',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-percentage')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Percentage',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-percentage')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-ratio">
@@ -395,9 +334,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Partnership, mixtures, direct & inverse proportion shortcuts.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Ratio',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-ratio')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Ratio',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-ratio')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
             <div class="lesson" id="lesson-profit-loss">
@@ -405,9 +344,9 @@
                 <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
                 <div class="notes">Cost price, selling price, discount, marked price, successive profit/loss.</div>
                 <div class="actions">
-                    <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                    <button class="btn primary" onclick="startMCQ('Profit & Loss',20)">▶ MCQ (20)</button>
-                    <button class="btn success" onclick="markComplete('lesson-profit-loss')">✔ Mark Done</button>
+                    <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                    <button class="btn primary" onclick="startMCQ('Profit & Loss',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                    <button class="btn success" onclick="markComplete('lesson-profit-loss')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
                 </div>
             </div>
                 <div class="lesson" id="lesson-internet-email" data-progress-key="lesson-internet-email">
@@ -415,9 +354,9 @@
                     <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
                     <div class="notes">Browsers, search tricks, email etiquette, phishing awareness.</div>
                     <div class="actions">
-                        <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                        <button class="btn primary" onclick="startMCQ('Internet & Email',10)">▶ MCQ (10)</button>
-                        <button class="btn success" onclick="markComplete('lesson-internet-email')">✔ Mark Done</button>
+                        <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                        <button class="btn primary" onclick="startMCQ('Internet & Email',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                        <button class="btn success" onclick="markComplete('lesson-internet-email')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
                     </div>
                 </div>
                 <div class="lesson" id="lesson-hardware-software" data-progress-key="lesson-hardware-software">
@@ -425,9 +364,9 @@
                     <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
                     <div class="notes">Input/output devices, OS types, application vs system software.</div>
                     <div class="actions">
-                        <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                        <button class="btn primary" onclick="startMCQ('Hardware & Software',10)">▶ MCQ (10)</button>
-                        <button class="btn success" onclick="markComplete('lesson-hardware-software')">✔ Mark Done</button>
+                        <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                        <button class="btn primary" onclick="startMCQ('Hardware & Software',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                        <button class="btn success" onclick="markComplete('lesson-hardware-software')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
                     </div>
                 </div>
             <div class="lesson" id="lesson-time-work">
@@ -435,9 +374,9 @@
                 <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
                 <div class="notes">Work rates, combined work, pipes & cisterns, efficiency comparisons.</div>
                 <div class="actions">
-                    <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                    <button class="btn primary" onclick="startMCQ('Time & Work',20)">▶ MCQ (20)</button>
-                    <button class="btn success" onclick="markComplete('lesson-time-work')">✔ Mark Done</button>
+                    <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                    <button class="btn primary" onclick="startMCQ('Time & Work',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                    <button class="btn success" onclick="markComplete('lesson-time-work')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
                 </div>
             </div>
             <div class="lesson" id="lesson-speed-distance">
@@ -445,9 +384,9 @@
                 <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
                 <div class="notes">Relative speed, trains, boats-stream, average speed pitfalls.</div>
                 <div class="actions">
-                    <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                    <button class="btn primary" onclick="startMCQ('Speed Time Distance',20)">▶ MCQ (20)</button>
-                    <button class="btn success" onclick="markComplete('lesson-speed-distance')">✔ Mark Done</button>
+                    <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                    <button class="btn primary" onclick="startMCQ('Speed Time Distance',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                    <button class="btn success" onclick="markComplete('lesson-speed-distance')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
                 </div>
             </div>
     </div>
@@ -458,9 +397,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Number, letter, and mixed series with fast pattern spotting.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Series',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-series')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Series',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-series')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-analogy">
@@ -468,9 +407,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Word, number, and figure analogies; relation mapping.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Analogy',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-analogy')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Analogy',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-analogy')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-comprehension" data-progress-key="lesson-comprehension">
@@ -478,9 +417,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Reading speed, main idea, inference, tone, fact vs opinion.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Comprehension',10)">▶ MCQ (10)</button>
-                <button class="btn success" onclick="markComplete('lesson-comprehension')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Comprehension',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                <button class="btn success" onclick="markComplete('lesson-comprehension')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-error-detection" data-progress-key="lesson-error-detection">
@@ -488,9 +427,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Spotting grammar slips, misplaced modifiers, agreement issues.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Error Detection',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-error-detection')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Error Detection',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-error-detection')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-blood">
@@ -498,9 +437,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Family trees, generations, quick diagramming.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Blood Relations',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-blood')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Blood Relations',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-blood')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-coding">
@@ -508,9 +447,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Letter shifting, symbol patterns, conditional coding.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Coding-Decoding',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-coding')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Coding-Decoding',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-coding')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-direction">
@@ -518,9 +457,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Compass basics, turns, distance tracking, shortest path.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Direction Sense',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-direction')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Direction Sense',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-direction')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-seating">
@@ -528,9 +467,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Linear, circular, complex constraints with speed layouts.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Seating Arrangement',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-seating')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Seating Arrangement',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-seating')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
     </div>
@@ -541,9 +480,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Word shortcuts, Excel formulas, PowerPoint tips for exams.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('MS Office',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-ms-office')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('MS Office',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-ms-office')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-internet-email-copy" data-progress-key="lesson-internet-email">
@@ -551,9 +490,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Browsers, search tricks, email etiquette, phishing awareness.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Internet & Email',10)">▶ MCQ (10)</button>
-                <button class="btn success" onclick="markComplete('lesson-internet-email')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Internet & Email',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                <button class="btn success" onclick="markComplete('lesson-internet-email')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-hardware-software-copy" data-progress-key="lesson-hardware-software">
@@ -561,9 +500,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Input/output devices, OS types, application vs system software.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Hardware & Software',10)">▶ MCQ (10)</button>
-                <button class="btn success" onclick="markComplete('lesson-hardware-software')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Hardware & Software',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                <button class="btn success" onclick="markComplete('lesson-hardware-software')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-networking">
@@ -571,9 +510,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">LAN/WAN, IP, common protocols, email security basics.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Networking',10)">▶ MCQ (10)</button>
-                <button class="btn success" onclick="markComplete('lesson-networking')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Networking',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                <button class="btn success" onclick="markComplete('lesson-networking')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
     </div>
@@ -584,9 +523,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">High-frequency words, synonyms/antonyms, usage tips.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Vocabulary',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-vocab')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Vocabulary',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-vocab')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-grammar">
@@ -594,9 +533,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Tense, subject-verb agreement, prepositions, connectors.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Grammar',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-grammar')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Grammar',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-grammar')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-comprehension-copy" data-progress-key="lesson-comprehension">
@@ -604,9 +543,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Reading speed, main idea, inference, tone, fact vs opinion.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Comprehension',10)">▶ MCQ (10)</button>
-                <button class="btn success" onclick="markComplete('lesson-comprehension')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Comprehension',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                <button class="btn success" onclick="markComplete('lesson-comprehension')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-error-detection-copy" data-progress-key="lesson-error-detection">
@@ -614,9 +553,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Spotting grammar slips, misplaced modifiers, agreement issues.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Error Detection',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-error-detection')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Error Detection',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-error-detection')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
     </div>
@@ -627,9 +566,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Banking terms, KYC, CRR/SLR, monetary policy tools.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Banking Awareness',20)">▶ MCQ (20)</button>
-                <button class="btn success" onclick="markComplete('lesson-banking-awareness')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Banking Awareness',20)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
+                <button class="btn success" onclick="markComplete('lesson-banking-awareness')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-central-bank">
@@ -637,9 +576,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">BB roles: regulation, currency issue, reserves, lender of last resort.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Central Bank Functions',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-central-bank')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Central Bank Functions',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-central-bank')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-economy">
@@ -647,9 +586,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">GDP, sectors, remittance, inflation trends, key budget facts.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Bangladesh Economy',15)">▶ MCQ (15)</button>
-                <button class="btn success" onclick="markComplete('lesson-economy')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Bangladesh Economy',15)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (15)</button>
+                <button class="btn success" onclick="markComplete('lesson-economy')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
         <div class="lesson" id="lesson-financial-news">
@@ -657,9 +596,9 @@
             <div class="video-box"><div role="note" aria-label="Video coming soon">Video ? coming soon</div></div>
             <div class="notes">Recent banking/finance headlines, policy moves, key reports.</div>
             <div class="actions">
-                <span class="btn" aria-disabled="true">📥 Notes ? coming soon</span>
-                <button class="btn primary" onclick="startMCQ('Financial News',10)">▶ MCQ (10)</button>
-                <button class="btn success" onclick="markComplete('lesson-financial-news')">✔ Mark Done</button>
+                <span class="btn" aria-disabled="true"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Notes ? coming soon</span>
+                <button class="btn primary" onclick="startMCQ('Financial News',10)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (10)</button>
+                <button class="btn success" onclick="markComplete('lesson-financial-news')"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
         </div>
     </div>
@@ -720,10 +659,10 @@
         </div>
     </div>
 
-    <div style="text-align:center;"><a class="back" href="index.html">⬅ Back to Home</a></div>
+    <div style="text-align:center;"><a class="back" href="index.html"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#left"></use></svg> Back to Home</a></div>
 
     <!-- Mistake Notebook Floating Button -->
-    <button class="mistake-notebook-btn" onclick="openMistakeNotebook()" title="Mistake Notebook">
+    <button class="mistake-notebook-btn" onclick="openMistakeNotebook()" title="Mistake Notebook" aria-label="Open mistake notebook">
         📓
         <span class="badge-count" id="mistakeCount">0</span>
     </button>
@@ -739,7 +678,7 @@
                 <!-- Populated by JS -->
             </div>
             <div style="margin-top: 12px; text-align: center;">
-                <button class="btn danger" onclick="clearMistakeNotebook()" style="font-size: 13px;">🗑️ Clear All Mistakes</button>
+                <button class="btn danger" onclick="clearMistakeNotebook()" style="font-size: 13px;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#delete"></use></svg> Clear All Mistakes</button>
             </div>
         </div>
     </div>
@@ -751,7 +690,7 @@
             <h3 id="conceptTitle">You're repeatedly missing this concept!</h3>
             <p id="conceptMessage">"বাহুল্য দোষ" — Revise this concept now?</p>
             <div class="actions">
-                <button class="btn-revise" onclick="reviseNow()">📖 Revise Now</button>
+                <button class="btn-revise" onclick="reviseNow()"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> Revise Now</button>
                 <button class="btn-later" onclick="closeConceptPopup()">Later</button>
             </div>
         </div>

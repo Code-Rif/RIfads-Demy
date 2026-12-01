@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>IT Courses - Learn Technology</title>
+    <title>IT Courses - Learn Technology | Anushilon — অনুশীলন</title>
     <link rel="stylesheet" href="style.css">
 
     <!-- ============================================
@@ -410,30 +410,30 @@
             margin-top: 40px;
         }
     </style>
+    <link rel="icon" type="image/svg+xml" href="assets/brand/mark.svg">
+    <link rel="stylesheet" href="css/anushilon.css">
+    <script src="js/ui/icons.js" defer></script>
 </head>
-<body>
+<body class="an-site an-it">
 
 <!-- ============================================
      THEME TOGGLE BUTTON (Click to switch dark/light)
 ============================================= -->
-<button class="theme-toggle" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
-    🌙
+<button class="theme-toggle" aria-label="Switch light and dark theme" onclick="toggleTheme()" title="Toggle Dark/Light Mode">
+    <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#moon"></use></svg>
 </button>
 
 <!-- ============================================
      HERO SECTION (Main title area)
 ============================================= -->
-<div class="hero-section">
-    <h1>💻 IT Courses</h1>
-    <p>Learn modern technology skills for the future</p>
-</div>
+<header class="an-header"><a class="an-brand" href="index.html" aria-label="Anushilon home"><img src="assets/brand/mark.svg" width="42" height="42" alt=""><span>Anushilon<small lang="bn">অনুশীলন</small></span></a><nav aria-label="Courses"><a href="bcs.html">BCS</a><a href="bank.html">Bank</a><a href="it.html">IT Skills</a></nav><a class="an-nav-cta" href="bank-mcqs.html">Practice library</a></header><section class="an-hero an-hero-it"><div class="an-hero-copy"><div class="an-eyebrow"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> TECHNOLOGY & DEVELOPMENT</div><h1>Build skills.<br><em>Create what’s next.</em></h1><p>Start with the foundations of the web and programming. Learn one concept, build on it, and keep moving forward.</p><div class="an-hero-actions"><a class="an-button" href="#module1">Explore IT lessons</a><span class="an-hero-note">Learn. Practice. Progress.</span></div></div><div class="an-hero-art"><img src="assets/brand/study.svg" width="560" height="460" alt="Illustration of a practice workbook, completed questions and a progress chart"><div class="an-art-caption"><span>THE ANUSHILON WAY</span><strong lang="bn">প্রতিদিন একটু এগিয়ে।</strong></div></div></section>
 
 <!-- ============================================
      SEARCH BOX (Type to find lessons)
 ============================================= -->
 <div class="search-container">
     <input type="text" class="search-box" id="searchBox" 
-           placeholder="🔍 Search lessons..." onkeyup="searchLessons()">
+           placeholder="Search lessons..." onkeyup="searchLessons()">
 </div>
 
 <!-- ============================================
@@ -465,10 +465,10 @@
      CAROUSEL SECTION (Featured courses slider)
 ============================================= -->
 <div class="carousel-container">
-    <h3 class="carousel-title">🌟 Featured Topics</h3>
+    <h3 class="carousel-title"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#star"></use></svg> Featured Topics</h3>
     
     <!-- Previous Button -->
-    <button class="carousel-btn prev" onclick="moveCarousel(-1)">❮</button>
+    <button class="carousel-btn prev" aria-label="Previous topic" onclick="moveCarousel(-1)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#left"></use></svg></button>
     
     <!-- Carousel Wrapper -->
     <div class="carousel-wrapper">
@@ -479,7 +479,7 @@
                 <div style="background: linear-gradient(135deg, #f97316, #fb923c); 
                             height: 150px; border-radius: 10px; 
                             display: flex; align-items: center; justify-content: center;">
-                    <span style="font-size: 60px;">📄</span>
+                    <span style="font-size: 60px;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#file"></use></svg></span>
                 </div>
                 <h4>HTML Fundamentals</h4>
                 <p>Learn the building blocks of web pages</p>
@@ -490,7 +490,7 @@
                 <div style="background: linear-gradient(135deg, #3b82f6, #60a5fa); 
                             height: 150px; border-radius: 10px; 
                             display: flex; align-items: center; justify-content: center;">
-                    <span style="font-size: 60px;">🎨</span>
+                    <span style="font-size: 60px;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#spark"></use></svg></span>
                 </div>
                 <h4>CSS Styling</h4>
                 <p>Make your websites beautiful</p>
@@ -501,7 +501,7 @@
                 <div style="background: linear-gradient(135deg, #eab308, #facc15); 
                             height: 150px; border-radius: 10px; 
                             display: flex; align-items: center; justify-content: center;">
-                    <span style="font-size: 60px;">⚡</span>
+                    <span style="font-size: 60px;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#spark"></use></svg></span>
                 </div>
                 <h4>JavaScript</h4>
                 <p>Add interactivity to your pages</p>
@@ -512,7 +512,7 @@
                 <div style="background: linear-gradient(135deg, #10b981, #34d399); 
                             height: 150px; border-radius: 10px; 
                             display: flex; align-items: center; justify-content: center;">
-                    <span style="font-size: 60px;">🐍</span>
+                    <span style="font-size: 60px;"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#code"></use></svg></span>
                 </div>
                 <h4>Python Basics</h4>
                 <p>Start programming with Python</p>
@@ -521,7 +521,7 @@
     </div>
     
     <!-- Next Button -->
-    <button class="carousel-btn next" onclick="moveCarousel(1)">❯</button>
+    <button class="carousel-btn next" aria-label="Next topic" onclick="moveCarousel(1)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#right"></use></svg></button>
     
     <!-- Carousel Dots (Click to jump to slide) -->
     <div class="carousel-dots" id="carouselDots">
@@ -536,22 +536,22 @@
      MODULE TABS (Click to switch modules)
 ============================================= -->
 <div class="module-tabs">
-    <button class="active" onclick="showModule('module1', this)">📦 Module 1: Web Basics</button>
-    <button onclick="showModule('module2', this)">📦 Module 2: Programming</button>
+    <button class="active" onclick="showModule('module1', this)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#grid"></use></svg> Module 1: Web Basics</button>
+    <button onclick="showModule('module2', this)"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#grid"></use></svg> Module 2: Programming</button>
 </div>
 
 <!-- ============================================
      MODULE 1: WEB DEVELOPMENT BASICS
 ============================================= -->
 <div class="module-content active" id="module1">
-    <h2>📦 Module 1: Web Development Basics</h2>
+    <h2><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#grid"></use></svg> Module 1: Web Development Basics</h2>
 
     <!-- Lesson 1: HTML -->
     <div class="lesson" id="lesson-html">
         <h3>
             <span class="lesson-number">1</span>
             Introduction to HTML
-            <span class="status-badge status-pending" id="badge-lesson-html">⏳ Pending</span>
+            <span class="status-badge status-pending" id="badge-lesson-html"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#clock"></use></svg> Pending</span>
         </h3>
 
         <!-- Video Player -->
@@ -561,7 +561,7 @@
 
         <!-- Notes Section -->
         <div class="notes-section">
-            <strong>📝 Notes:</strong> 
+            <strong><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#file"></use></svg> Notes:</strong>
             HTML (HyperText Markup Language) is the structure of a webpage. 
             It uses tags like &lt;h1&gt;, &lt;p&gt;, &lt;div&gt; to organize content.
             Every webpage starts with HTML!
@@ -570,10 +570,10 @@
         <!-- Action Buttons -->
         <div class="action-buttons">
             <span class="btn btn-" aria-disabled="true">
-                📥 Download Notes
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Download Notes
              ? coming soon</span>
             <button class="btn btn-success" onclick="markComplete('lesson-html')">
-                ✔ Mark as Completed
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark as Completed
             </button>
         </div>
     </div>
@@ -583,7 +583,7 @@
         <h3>
             <span class="lesson-number">2</span>
             Introduction to CSS
-            <span class="status-badge status-pending" id="badge-lesson-css">⏳ Pending</span>
+            <span class="status-badge status-pending" id="badge-lesson-css"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#clock"></use></svg> Pending</span>
         </h3>
 
         <div class="video-container">
@@ -591,17 +591,17 @@
         </div>
 
         <div class="notes-section">
-            <strong>📝 Notes:</strong> 
+            <strong><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#file"></use></svg> Notes:</strong>
             CSS (Cascading Style Sheets) controls the design and layout.
             You can change colors, fonts, spacing, and create beautiful designs!
         </div>
 
         <div class="action-buttons">
             <span class="btn btn-" aria-disabled="true">
-                📥 Download Notes
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Download Notes
              ? coming soon</span>
             <button class="btn btn-success" onclick="markComplete('lesson-css')">
-                ✔ Mark as Completed
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark as Completed
             </button>
         </div>
     </div>
@@ -611,7 +611,7 @@
         <h3>
             <span class="lesson-number">3</span>
             Introduction to JavaScript
-            <span class="status-badge status-pending" id="badge-lesson-js">⏳ Pending</span>
+            <span class="status-badge status-pending" id="badge-lesson-js"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#clock"></use></svg> Pending</span>
         </h3>
 
         <div class="video-container">
@@ -619,17 +619,17 @@
         </div>
 
         <div class="notes-section">
-            <strong>📝 Notes:</strong> 
+            <strong><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#file"></use></svg> Notes:</strong>
             JavaScript adds interactivity to websites. 
             Buttons that click, forms that validate, animations - all JavaScript!
         </div>
 
         <div class="action-buttons">
             <span class="btn btn-" aria-disabled="true">
-                📥 Download Notes
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Download Notes
              ? coming soon</span>
             <button class="btn btn-success" onclick="markComplete('lesson-js')">
-                ✔ Mark as Completed
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark as Completed
             </button>
         </div>
     </div>
@@ -639,14 +639,14 @@
      MODULE 2: PROGRAMMING FUNDAMENTALS
 ============================================= -->
 <div class="module-content" id="module2">
-    <h2>📦 Module 2: Programming Fundamentals</h2>
+    <h2><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#grid"></use></svg> Module 2: Programming Fundamentals</h2>
 
     <!-- Lesson 4: Python Basics -->
     <div class="lesson" id="lesson-python">
         <h3>
             <span class="lesson-number">4</span>
             Python Basics
-            <span class="status-badge status-pending" id="badge-lesson-python">⏳ Pending</span>
+            <span class="status-badge status-pending" id="badge-lesson-python"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#clock"></use></svg> Pending</span>
         </h3>
 
         <div class="video-container">
@@ -654,17 +654,17 @@
         </div>
 
         <div class="notes-section">
-            <strong>📝 Notes:</strong> 
+            <strong><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#file"></use></svg> Notes:</strong>
             Python is a beginner-friendly programming language.
             It's used for web development, data science, AI, and automation!
         </div>
 
         <div class="action-buttons">
             <span class="btn btn-" aria-disabled="true">
-                📥 Download Notes
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Download Notes
              ? coming soon</span>
             <button class="btn btn-success" onclick="markComplete('lesson-python')">
-                ✔ Mark as Completed
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark as Completed
             </button>
         </div>
     </div>
@@ -674,7 +674,7 @@
         <h3>
             <span class="lesson-number">5</span>
             Variables and Data Types
-            <span class="status-badge status-pending" id="badge-lesson-variables">⏳ Pending</span>
+            <span class="status-badge status-pending" id="badge-lesson-variables"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#clock"></use></svg> Pending</span>
         </h3>
 
         <div class="video-container">
@@ -682,17 +682,17 @@
         </div>
 
         <div class="notes-section">
-            <strong>📝 Notes:</strong> 
+            <strong><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#file"></use></svg> Notes:</strong>
             Variables store data. Data types include: 
             Strings ("Hello"), Numbers (42), Booleans (true/false), and more!
         </div>
 
         <div class="action-buttons">
             <span class="btn btn-" aria-disabled="true">
-                📥 Download Notes
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Download Notes
              ? coming soon</span>
             <button class="btn btn-success" onclick="markComplete('lesson-variables')">
-                ✔ Mark as Completed
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark as Completed
             </button>
         </div>
     </div>
@@ -702,7 +702,7 @@
         <h3>
             <span class="lesson-number">6</span>
             Loops and Conditions
-            <span class="status-badge status-pending" id="badge-lesson-loops">⏳ Pending</span>
+            <span class="status-badge status-pending" id="badge-lesson-loops"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#clock"></use></svg> Pending</span>
         </h3>
 
         <div class="video-container">
@@ -710,7 +710,7 @@
         </div>
 
         <div class="notes-section">
-            <strong>📝 Notes:</strong> 
+            <strong><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#file"></use></svg> Notes:</strong>
             Loops repeat code (for, while). 
             Conditions make decisions (if, else). 
             These are the building blocks of programming logic!
@@ -718,10 +718,10 @@
 
         <div class="action-buttons">
             <span class="btn btn-" aria-disabled="true">
-                📥 Download Notes
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> Download Notes
              ? coming soon</span>
             <button class="btn btn-success" onclick="markComplete('lesson-loops')">
-                ✔ Mark as Completed
+                <svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark as Completed
             </button>
         </div>
     </div>
@@ -730,13 +730,13 @@
 <!-- ============================================
      BACK TO HOME LINK
 ============================================= -->
-<a href="index.html" class="back-link">⬅ Back to Home</a>
+<a href="index.html" class="back-link"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#left"></use></svg> Back to Home</a>
 
 <!-- ============================================
      FOOTER SECTION
 ============================================= -->
 <div class="footer">
-    <p>💻 IT Courses | Learn. Practice. Succeed.</p>
+    <p><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#code"></use></svg> IT Courses | Learn. Practice. Succeed.</p>
 </div>
 
 <!-- ============================================
