@@ -796,9 +796,9 @@ body.an-index .an-hero-home {
     text-align: left;
     overflow: hidden;
     background:
-        radial-gradient(circle at 82% 28%, rgba(34, 211, 238, .22), transparent 28%),
-        radial-gradient(circle at 15% 15%, rgba(79, 70, 229, .35), transparent 35%),
-        linear-gradient(135deg, #071329 0%, #10164a 58%, #101b3f 100%);
+        linear-gradient(90deg, rgba(5, 13, 35, .90) 0%, rgba(5, 13, 35, .66) 48%, rgba(5, 13, 35, .04) 100%),
+        url('../../images/study-hero.webp') center / cover no-repeat;
+    grid-template-columns: minmax(0, 1fr);
 }
 
 body.an-index .an-hero-home::after {
@@ -812,6 +812,7 @@ body.an-index .an-hero-home::after {
 }
 
 body.an-index .an-hero-copy { max-width: 680px; position: relative; z-index: 2; }
+body.an-index .an-hero-home .an-hero-art { display: none; }
 body.an-index .an-eyebrow {
     color: #a5f3fc;
     background: rgba(14, 165, 233, .12);
@@ -894,8 +895,8 @@ body.an-index .course-image::after {
     inset: 0;
     background: linear-gradient(135deg, rgba(5,20,55,.76), rgba(37,99,235,.32));
 }
-body.an-index .course-card:nth-child(1) .course-image { background-image: radial-gradient(circle at 80% 20%, rgba(103,232,249,.45), transparent 24%), linear-gradient(135deg, #142b63, #2563eb); }
-body.an-index .course-card:nth-child(2) .course-image { background-image: radial-gradient(circle at 75% 30%, rgba(251,191,36,.34), transparent 22%), linear-gradient(135deg, #0f3d4c, #1d4ed8); }
+body.an-index .course-card:nth-child(1) .course-image { background-image: url('../../images/bcs-course.webp'); }
+body.an-index .course-card:nth-child(2) .course-image { background-image: url('../../images/bank-course.webp'); }
 body.an-index .course-image > * { position: relative; z-index: 1; }
 body.an-index .course-image .an-icon { color: #a5f3fc; }
 body.an-index .course-image .an-icon {
@@ -948,7 +949,13 @@ body.an-index .review-author { color: #67e8f9; }
 }
 
 @media (max-width: 760px) {
-    body.an-index .an-hero-home { min-height: auto; padding: 7rem 1.25rem 4rem; text-align: center; }
+    body.an-index .an-hero-home {
+        min-height: 610px;
+        padding: 6rem 1.25rem 3rem;
+        text-align: left;
+        background-position: 67% center;
+        background-image: linear-gradient(90deg, rgba(5,13,35,.95), rgba(5,13,35,.72)), url('../../images/study-hero.webp');
+    }
     body.an-index .an-hero-copy { margin: 0 auto; }
     body.an-index .an-hero-art { margin-top: 2rem; transform: scale(.9); }
     body.an-index .stats-section { margin: -1rem 1rem 0; grid-template-columns: repeat(2, 1fr); padding: 1.5rem 1rem; }
