@@ -1,5 +1,15 @@
 # Baseline — 2026-12-01 (Asia/Dhaka)
 
+## Prompt 2b status
+
+Prompt 2b: done — 2026-12-02 (Asia/Dhaka).
+
+- Archived the unfinished IT page and its page-only stylesheet under `archive/`.
+- Active learning paths are BCS and Bank; active navigation contains no IT link.
+- Removed unsupported marketing claims, fabricated testimonials, external Unsplash backgrounds, and dead footer links.
+- Active source inventory before Prompt 3: 16 JavaScript files under `js/` and 7 CSS files under `css/`.
+- Shared brand images, icons, and shared CSS/JS remain active; no IT-only external JS or image file existed to archive.
+
 Prompt 0 only. No site source files changed. Static inspection and local HTTP checks; browser interaction and console checks are NOT verified.
 
 ## Safety net
