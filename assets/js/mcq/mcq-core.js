@@ -82,7 +82,7 @@ function renderQuestion() {
 	const total = mcqState.questions.length;
 	document.getElementById('mcqMeta').textContent = `Question ${mcqState.index + 1} of ${total}`;
 	document.getElementById('mcqProgress').textContent = `Answered ${mcqState.answers.filter(a => a !== null).length} / ${total}`;
-	document.getElementById('mcqNextBtn').style.display = mcqState.index === total - 1 ? 'none' : 'inline-flex';
+	document.getElementById('mcqNextBtn').classList.toggle('is-hidden', mcqState.index === total - 1);
 	document.getElementById('mcqSubmitBtn').textContent = mcqState.index === total - 1 ? 'Submit' : 'Submit Early';
 
 	const checked = mcqState.answers[mcqState.index];
@@ -104,29 +104,13 @@ function captureSelection() {
 	return val;
 }
 
-function ensureToastStyle() {
-	if (document.getElementById('toastStyle')) return;
-	const style = document.createElement('style');
-	style.id = 'toastStyle';
-	style.textContent = `
-		@keyframes fadeInOut {
-			0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
-			15% { opacity: 1; transform: translateX(-50%) translateY(0); }
-			85% { opacity: 1; transform: translateX(-50%) translateY(0); }
-			100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
-		}
-	`;
-	document.head.appendChild(style);
-}
-
 function showDifficultyChange(direction) {
-	ensureToastStyle();
 	const msg = direction === 'up'
 		? '📈 Difficulty increased! You\'re doing great!'
 		: '📉 Difficulty adjusted. Let\'s build your confidence!';
 
 	const toast = document.createElement('div');
-	toast.style.cssText = 'position:fixed;top:20px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#0ea5e9,#2563eb);color:white;padding:12px 20px;border-radius:12px;font-weight:bold;z-index:400;animation:fadeInOut 2s ease forwards;';
+	toast.className = 'difficulty-toast';
 	toast.textContent = msg;
 	document.body.appendChild(toast);
 	setTimeout(() => toast.remove(), 2000);
@@ -226,7 +210,7 @@ function submitMCQ() {
 	`;
 	document.getElementById('mcqMeta').textContent = 'Result';
 	document.getElementById('mcqProgress').textContent = 'Review explanations to reinforce learning.';
-	document.getElementById('mcqNextBtn').style.display = 'none';
+	document.getElementById('mcqNextBtn').classList.add('is-hidden');
 	document.getElementById('mcqSubmitBtn').textContent = 'Close';
 	document.getElementById('mcqSubmitBtn').dataset.action = 'close-mcq';
 }
@@ -266,8 +250,11 @@ function updateTimerText() {
 function closeMCQ() {
 	stopTimer();
 	const modal = document.getElementById('mcqModal');
-	if (modal) modal.style.display = 'none';
-	document.body.style.overflow = 'auto';
+	if (modal) {
+		modal.classList.remove('is-open');
+		modal.setAttribute('aria-hidden', 'true');
+	}
+	document.body.classList.remove('ui-locked');
 }
 
 function persistMcqStats(topic, correct, total) {
@@ -343,8 +330,11 @@ function startMCQ(topic, count, startDifficulty = 'medium', sourceFilter = 'mixe
 	document.getElementById('mcqSubmitBtn').dataset.action = 'submit-mcq';
 	document.getElementById('mcqSubmitBtn').textContent = 'Submit';
 	const modal = document.getElementById('mcqModal');
-	if (modal) modal.style.display = 'flex';
-	document.body.style.overflow = 'hidden';
+	if (modal) {
+		modal.classList.add('is-open');
+		modal.setAttribute('aria-hidden', 'false');
+	}
+	document.body.classList.add('ui-locked');
 	updateSourceButtons(chosenFilter);
 	showSourceCounts(topic);
 	renderQuestion();
@@ -442,13 +432,17 @@ function showConceptPopup(concept, topic) {
 
 	title.textContent = "You're repeatedly missing this concept!";
 	message.innerHTML = `<strong>"${concept}"</strong><br>Revise this concept now to improve your score.`;
-	popup.style.display = 'flex';
+	popup.classList.add('is-open');
+	popup.setAttribute('aria-hidden', 'false');
 	popup.dataset.topic = topic;
 }
 
 function closeConceptPopup() {
 	const popup = document.getElementById('conceptPopup');
-	if (popup) popup.style.display = 'none';
+	if (popup) {
+		popup.classList.remove('is-open');
+		popup.setAttribute('aria-hidden', 'true');
+	}
 }
 
 function reviseNow() {
@@ -506,12 +500,18 @@ function openMistakeNotebook() {
 	}
 
 	const modal = document.getElementById('notebookModal');
-	if (modal) modal.style.display = 'flex';
+	if (modal) {
+		modal.classList.add('is-open');
+		modal.setAttribute('aria-hidden', 'false');
+	}
 }
 
 function closeNotebook() {
 	const modal = document.getElementById('notebookModal');
-	if (modal) modal.style.display = 'none';
+	if (modal) {
+		modal.classList.remove('is-open');
+		modal.setAttribute('aria-hidden', 'true');
+	}
 }
 
 function clearMistakeNotebook() {
@@ -528,7 +528,7 @@ export function updateMistakeCount() {
 	const badge = document.getElementById('mistakeCount');
 	if (!badge) return;
 	badge.textContent = total > 99 ? '99+' : total;
-	badge.style.display = total > 0 ? 'block' : 'none';
+	badge.classList.toggle('is-visible', total > 0);
 }
 
 export function setupMistakeNotebook() {

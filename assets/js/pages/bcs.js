@@ -9,8 +9,8 @@ button.addEventListener("click", function () {
 function updateStatus() {
     const status = document.getElementById("status-" + lessonId);
     if (localStorage.getItem(lessonId) === "completed") {
-        status.innerHTML = " ✅ Completed";
-        status.style.color = "green";
+        status.textContent = "Completed";
+        status.classList.add("is-complete");
     }
 }
 

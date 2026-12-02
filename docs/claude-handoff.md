@@ -22,7 +22,7 @@ The working tree was clean when this handoff was prepared.
 Current HEAD:
 
 ```text
-4127afd Design: restore local hero and course imagery
+Prompt 3: verify cleanup and professionalize interface (current HEAD)
 ```
 
 Important history, oldest to newest:
@@ -39,6 +39,8 @@ ff564e8 Prompt 3A: relocate Bank page entry point
 dcefd80 Prompt 3B: replace inline handlers and styles
 38adcd2 Prompt 3C: consolidate shared scripts and styles
 4127afd Design: restore local hero and course imagery
+93a0fba Docs: add Claude project handoff
+Prompt 3: verify cleanup and professionalize interface (current HEAD)
 ```
 
 The tag `before-prompt-3` points to the Prompt 2b completion commit `d2be105`.
@@ -84,7 +86,7 @@ Completed work included:
 
 Commit: `d2be105`.
 
-### Prompt 3 — implementation completed, proof checklist still incomplete
+### Prompt 3 — complete and verified
 
 The approved Prompt 3 work was carried out in three phases:
 
@@ -118,16 +120,7 @@ The earlier inventory was 16 JS and 7 CSS files, so the structure has been conso
 
 ### Prompt 3 proof status
 
-Do not describe Prompt 3 as fully verified yet. The implementation is committed, but the complete requested proof table is still outstanding:
-
-- Before/after screenshots at 360px and 1280px for every page.
-- Zero console errors on every page.
-- Every former interactive action clicked and recorded as working or broken.
-- Confirmation that all saved localStorage keys and value formats still load.
-- Confirmation that all question counts remain unchanged.
-- Final file-by-file line count table.
-
-The homepage was recently checked in Chrome at desktop size. The generated narrow screenshot was not reliable because Chrome captured a wider cropped layout, so the mobile check remains open.
+Prompt 3 verification completed on 2026-12-02. Chrome checks passed at 1280px and 360px on every active page with zero console exceptions, zero failed requests, and zero horizontal overflow. The interaction run passed 96 checks with zero broken actions. Existing-format localStorage values reloaded unchanged, and question counts remain 354 Bank plus 98 library records. See `docs/prompt-3-final-report.md` for the evidence and file map.
 
 ### Prompt 4 and later — not started
 
@@ -277,15 +270,7 @@ Do not silently fix unrelated behavior while performing a structural prompt. Kee
 
 ## 9. Recommended next action
 
-Before starting Prompt 4 implementation, finish the remaining Prompt 3 proof work:
-
-1. Run the local site through Chrome at 360px and 1280px for each active page.
-2. Record console errors and failed asset requests.
-3. Exercise the active buttons, tabs, search, theme, progress, quiz, notebook, analytics, and modal flows.
-4. Confirm localStorage preservation and question counts.
-5. Produce the final before/after file and line-count table.
-
-After that, prepare the Prompt 4 plan only and wait for approval if the prompt pack requires it. Do not begin another broad cleanup before the proof is recorded.
+Prompt 3 is complete. Prepare the Prompt 4 plan only and wait for approval if the prompt pack requires it. Do not begin another broad cleanup before that plan is reviewed.
 
 ## 10. Guidance for future Claude sessions
 

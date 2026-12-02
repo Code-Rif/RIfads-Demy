@@ -31,7 +31,7 @@ export function setupSearch() {
 		const q = searchBox.value.toLowerCase();
 		document.querySelectorAll('.lesson').forEach(lsn => {
 			const match = lsn.textContent.toLowerCase().includes(q);
-			lsn.style.display = match ? 'block' : 'none';
+			lsn.classList.toggle('is-search-hidden', !match);
 		});
 	};
 }

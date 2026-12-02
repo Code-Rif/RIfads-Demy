@@ -21,7 +21,7 @@
 <body class="an-site an-bank">
     <button class="theme-toggle" aria-label="Switch light and dark theme" data-action="toggle-theme"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#moon"></use></svg></button>
 
-<header class="an-header"><a class="an-brand" href="index.html" aria-label="Anushilon home"><img src="assets/brand/mark.svg" width="42" height="42" alt=""><span>Anushilon<small lang="bn">অনুশীলন</small></span></a><nav aria-label="Courses"><a href="bcs.html">BCS</a><a href="bank.html">Bank</a></nav><a class="an-nav-cta" href="bank-mcqs.html">Practice library</a></header><section class="an-hero an-hero-bank"><div class="an-hero-copy"><div class="an-eyebrow"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> BANK JOB PREPARATION</div><h1>Prepare with purpose.<br><em>Practise with confidence.</em></h1><p>Focused lessons and question practice for Bangladesh Bank, public banks, and private bank exams.</p><div class="an-hero-actions"><a class="an-button" href="#quant">Explore lessons</a><span class="an-hero-note">Learn. Practice. Progress.</span></div></div><div class="an-hero-art"><img src="assets/brand/study.svg" width="560" height="460" alt="Illustration of a practice workbook, completed questions and a progress chart"><div class="an-art-caption"><span>THE ANUSHILON WAY</span><strong lang="bn">প্রতিদিন একটু এগিয়ে।</strong></div></div></section>
+<header class="an-header"><a class="an-brand" href="index.html" aria-label="Anushilon home"><img src="assets/brand/mark.svg" width="42" height="42" alt=""><span>Anushilon<small lang="bn">অনুশীলন</small></span></a><nav aria-label="Courses"><a href="bcs.html">BCS</a><a href="bank.html" aria-current="page">Bank</a></nav><a class="an-nav-cta" href="bank-mcqs.html">Practice library</a></header><section class="an-hero an-hero-bank"><div class="an-hero-copy"><div class="an-eyebrow"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#book"></use></svg> BANK JOB PREPARATION</div><h1>Bank preparation,<br><em>organized by subject.</em></h1><p>Work through focused lessons and question sets for Bangladesh Bank, public bank, and private bank examinations.</p><div class="an-hero-actions"><a class="an-button" href="#quant">Browse lessons</a><span class="an-hero-note">25 tracked lessons · 354 questions</span></div></div><div class="an-hero-art"><img src="assets/brand/study.svg" width="560" height="460" alt="Illustration of a practice workbook, completed questions and a progress chart"><div class="an-art-caption"><span>THE ANUSHILON WAY</span><strong lang="bn">প্রতিদিন একটু এগিয়ে।</strong></div></div></section>
     <div class="search-wrap">
         <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
             <path stroke="#6366f1" stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
@@ -635,7 +635,7 @@
         <div class="dash-item"><strong>Recommended Next:</strong> <span id="dashNext">Percentage MCQ</span></div>
     </div>
 
-    <div class="mcq-modal" id="mcqModal" role="dialog" aria-modal="true">
+    <div class="mcq-modal" id="mcqModal" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="mcq-panel">
             <div class="mcq-header">
                 <div>
@@ -669,7 +669,7 @@
     </button>
 
     <!-- Mistake Notebook Modal -->
-    <div class="notebook-modal" id="notebookModal">
+    <div class="notebook-modal" id="notebookModal" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="notebook-panel">
             <div class="notebook-header">
                 <h2>📓 Your Mistake Notebook</h2>
@@ -685,7 +685,7 @@
     </div>
 
     <!-- Concept Revision Popup -->
-    <div class="concept-popup" id="conceptPopup">
+    <div class="concept-popup" id="conceptPopup" role="dialog" aria-modal="true" aria-hidden="true">
         <div class="concept-popup-panel">
             <div class="emoji">🔔</div>
             <h3 id="conceptTitle">You're repeatedly missing this concept!</h3>

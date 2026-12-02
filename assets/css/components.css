@@ -82,6 +82,21 @@
   z-index: 3000;
 }
 
+.mcq-modal.is-open,
+.notebook-modal.is-open,
+.concept-popup.is-open {
+  display: flex;
+}
+
+.is-hidden,
+.lesson.is-search-hidden {
+  display: none !important;
+}
+
+body.ui-locked {
+  overflow: hidden;
+}
+
 .mcq-panel {
   background: var(--surface);
   border-radius: var(--radius);
@@ -176,6 +191,32 @@
   padding: 2px 6px;
   font-size: 11px;
   display: none;
+}
+
+.badge-count.is-visible {
+  display: block;
+}
+
+.difficulty-toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4000;
+  max-width: min(420px, calc(100vw - 32px));
+  padding: 12px 18px;
+  border: 1px solid #31506d;
+  border-radius: 10px;
+  background: #10233f;
+  color: #fff;
+  box-shadow: 0 14px 34px rgba(16, 35, 63, .24);
+  font-weight: 700;
+  animation: difficulty-toast-in-out 2s ease forwards;
+}
+
+@keyframes difficulty-toast-in-out {
+  0%, 100% { opacity: 0; transform: translateX(-50%) translateY(-12px); }
+  15%, 85% { opacity: 1; transform: translateX(-50%) translateY(0); }
 }
 
 .notebook-modal {
