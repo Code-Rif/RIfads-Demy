@@ -221,7 +221,7 @@ function submitMCQ() {
 				<span class="pill">Skipped: ${skipped}</span>
 				<span class="pill">Time used: ${formatTimeUsed()}</span>
 			</div>
-			<div style="margin-top:8px; font-weight:700;">Weak hint: ${weakList[0] || 'Keep practicing strong topics'}</div>
+			<div class="weak-hint">Weak hint: ${weakList[0] || 'Keep practicing strong topics'}</div>
 		</div>
 		${rows}
 	`;
@@ -229,7 +229,7 @@ function submitMCQ() {
 	document.getElementById('mcqProgress').textContent = 'Review explanations to reinforce learning.';
 	document.getElementById('mcqNextBtn').style.display = 'none';
 	document.getElementById('mcqSubmitBtn').textContent = 'Close';
-	document.getElementById('mcqSubmitBtn').onclick = closeMCQ;
+	document.getElementById('mcqSubmitBtn').dataset.action = 'close-mcq';
 }
 
 function formatTimeUsed() {
@@ -341,7 +341,7 @@ function startMCQ(topic, count, startDifficulty = 'medium', sourceFilter = 'mixe
 	};
 
 	document.getElementById('mcqTopic').innerHTML = `${topic} MCQ <span class="difficulty-indicator difficulty-${startDifficulty}">${getDifficultyEmoji(startDifficulty)} ${startDifficulty.toUpperCase()}</span>`;
-	document.getElementById('mcqSubmitBtn').onclick = submitMCQ;
+	document.getElementById('mcqSubmitBtn').dataset.action = 'submit-mcq';
 	document.getElementById('mcqSubmitBtn').textContent = 'Submit';
 	const modal = document.getElementById('mcqModal');
 	if (modal) modal.style.display = 'flex';

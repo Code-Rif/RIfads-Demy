@@ -38,15 +38,15 @@ function updateAuthUI() {
     
     if (currentUser) {
         authButtons.innerHTML = `
-            <div style="display: flex; align-items: center; gap: 1rem;">
-                <span style="color: #667eea; font-weight: 700;">👋 ${currentUser.name}</span>
-                <button class="btn-login" onclick="logout()">Logout</button>
+            <div class="auth-user">
+                <span class="auth-user-name">👋 ${currentUser.name}</span>
+                <button class="btn-login" data-action="logout">Logout</button>
             </div>
         `;
     } else {
         authButtons.innerHTML = `
-            <button class="btn-login" onclick="openModal('login')">Login</button>
-            <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+            <button class="btn-login" data-action="open-modal" data-modal="login">Login</button>
+            <button class="btn-signup" data-action="open-modal" data-modal="signup">Sign Up</button>
         `;
     }
 }
@@ -178,6 +178,34 @@ window.addEventListener('scroll', () => {
         navbar.classList.add('scrolled');
     } else {
         navbar.classList.remove('scrolled');
+    }
+});
+
+document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-action]');
+    if (!trigger) return;
+    const actions = {
+        'open-modal': () => openModal(trigger.dataset.modal),
+        'close-modal': () => closeModal(trigger.dataset.modal),
+        'switch-modal': () => switchModal(trigger.dataset.from, trigger.dataset.to),
+        'navigate': () => { location.href = trigger.dataset.href; },
+        'logout': logout
+    };
+    if (actions[trigger.dataset.action]) actions[trigger.dataset.action]();
+});
+
+document.addEventListener('submit', event => {
+    const form = event.target.closest('[data-form]');
+    if (!form) return;
+    if (form.dataset.form === 'login') handleLogin(event);
+    if (form.dataset.form === 'signup') handleSignup(event);
+});
+
+document.addEventListener('keydown', event => {
+    const trigger = event.target.closest('[data-action="navigate"]');
+    if (trigger && (event.key === 'Enter' || event.key === ' ')) {
+        event.preventDefault();
+        location.href = trigger.dataset.href;
     }
 });
 

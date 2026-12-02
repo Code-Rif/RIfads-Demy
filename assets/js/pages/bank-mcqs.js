@@ -17,3 +17,8 @@ function renderMcqs(listEl, mcqs) {
 
 renderMcqs(document.getElementById('video1List'), video1Mcqs);
 renderMcqs(document.getElementById('video2List'), video2Mcqs);
+
+document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-action="navigate"]');
+    if (trigger) location.href = trigger.dataset.href;
+});

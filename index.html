@@ -36,8 +36,8 @@
             <li><a href="#features">About</a></li>
         </ul>
         <div class="auth-buttons">
-            <button class="btn-login" onclick="openModal('login')">Login</button>
-            <button class="btn-signup" onclick="openModal('signup')">Sign Up</button>
+            <button class="btn-login" data-action="open-modal" data-modal="login">Login</button>
+            <button class="btn-signup" data-action="open-modal" data-modal="signup">Sign Up</button>
         </div>
     </nav>
 
@@ -89,11 +89,11 @@
     <!-- Courses Section -->
     <section class="courses-section" id="courses">
         <div class="section-header">
-            <h2 class="section-title" style="color: #1f2937;">Popular Courses</h2>
-            <p class="section-subtitle" style="color: #374151;">Start your learning journey today</p>
+            <h2 class="section-title section-title-dark">Popular Courses</h2>
+            <p class="section-subtitle section-subtitle-dark">Start your learning journey today</p>
         </div>
         <div class="courses-grid">
-            <div class="course-card" onclick="location.href='bcs.html'">
+            <div class="course-card" data-action="navigate" data-href="bcs.html" tabindex="0" role="link">
                 <div class="course-image an-course-banner"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#bank"></use></svg><span><small>PUBLIC SERVICE</small>BCS</span><div class="an-banner-orbit"></div></div>
                 <div class="course-content">
                     <span class="course-category">BCS Preparation</span>
@@ -112,7 +112,7 @@
                 </div>
             </div>
 
-            <div class="course-card" onclick="location.href='bank.html'">
+            <div class="course-card" data-action="navigate" data-href="bank.html" tabindex="0" role="link">
                 <div class="course-image an-course-banner"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#chart"></use></svg><span><small>CAREER PREPARATION</small>Bank</span><div class="an-banner-orbit"></div></div>
                 <div class="course-content">
                     <span class="course-category">Bank Jobs</span>
@@ -152,10 +152,10 @@
     <!-- Login Modal -->
     <div class="modal" id="loginModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('login')">&times;</button>
+            <button class="modal-close" data-action="close-modal" data-modal="login">&times;</button>
             <h2 class="modal-title">Welcome Back!</h2>
             <p class="modal-subtitle">Login to continue your learning journey</p>
-            <form onsubmit="handleLogin(event)">
+            <form data-form="login">
                 <div class="form-group">
                     <label class="form-label">Email</label>
                     <input type="email" class="form-input" placeholder="Enter your email" autocomplete="email" required>
@@ -166,7 +166,7 @@
                 </div>
                 <button type="submit" class="form-submit">Login</button>
                 <div class="form-footer">
-                    Don't have an account? <a onclick="switchModal('login', 'signup')">Sign up</a>
+                    Don't have an account? <a data-action="switch-modal" data-from="login" data-to="signup">Sign up</a>
                 </div>
             </form>
         </div>
@@ -175,10 +175,10 @@
     <!-- Signup Modal -->
     <div class="modal" id="signupModal">
         <div class="modal-content">
-            <button class="modal-close" onclick="closeModal('signup')">&times;</button>
+            <button class="modal-close" data-action="close-modal" data-modal="signup">&times;</button>
             <h2 class="modal-title">Join Anushilon</h2>
             <p class="modal-subtitle">Create your account and start learning</p>
-            <form onsubmit="handleSignup(event)">
+            <form data-form="signup">
                 <div class="form-group">
                     <label class="form-label">Full Name</label>
                     <input type="text" class="form-input" placeholder="Enter your name" autocomplete="name" required>
@@ -193,7 +193,7 @@
                 </div>
                 <button type="submit" class="form-submit">Sign Up</button>
                 <div class="form-footer">
-                    Already have an account? <a onclick="switchModal('signup', 'login')">Login</a>
+                    Already have an account? <a data-action="switch-modal" data-from="signup" data-to="login">Login</a>
                 </div>
             </form>
         </div>

@@ -98,22 +98,22 @@ function openMistakeNotebook() {
 		let html = '';
 		for (const [concept, items] of Object.entries(grouped)) {
 			const totalCount = items.reduce((sum, i) => sum + i.count, 0);
-			html += `<div style="margin-bottom:16px;">`;
-			html += `<h4 style="color:#b91c1c;margin:0 0 8px 0;display:flex;justify-content:space-between;"><span>❌ ${concept}</span><span class="count">${totalCount} times</span></h4>`;
+			html += `<div class="mistake-group">`;
+			html += `<h4 class="mistake-group-title"><span>❌ ${concept}</span><span class="count">${totalCount} times</span></h4>`;
 
 			items.slice(0, 3).forEach(item => {
 				html += `
 					<div class="mistake-item">
 						<h4>${item.question.substring(0, 80)}... <span class="count">${item.count}x</span></h4>
 						<p><strong>সঠিক উত্তর:</strong> ${item.correctAnswer}</p>
-						<p style="font-size:12px;color:#6b7280;margin-top:4px;">${item.explain || ''}</p>
-						<span class="concept-link" onclick="startMCQ('${item.topic}', 5, 'easy')">🔄 Practice This Topic</span>
+						<p class="mistake-explanation">${item.explain || ''}</p>
+						<span class="concept-link" data-action="start-mcq" data-topic="${item.topic}" data-count="5" data-difficulty="easy">🔄 Practice This Topic</span>
 					</div>
 				`;
 			});
 
 			if (items.length > 3) {
-				html += `<p style="color:#6b7280;font-size:12px;text-align:center;">+${items.length - 3} more mistakes in this concept</p>`;
+				html += `<p class="mistake-more">+${items.length - 3} more mistakes in this concept</p>`;
 			}
 			html += `</div>`;
 		}

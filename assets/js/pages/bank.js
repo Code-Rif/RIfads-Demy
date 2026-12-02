@@ -10,6 +10,34 @@ import { setupProgress } from '../storage/progress.js';
 import { setupMistakeNotebook } from '../storage/mistakes.js';
 import { setupMCQ } from '../mcq/mcq-core.js';
 
+document.addEventListener('click', event => {
+	const trigger = event.target.closest('[data-action]');
+	if (!trigger) return;
+	const handlers = {
+		'toggle-theme': () => window.toggleTheme(),
+		'show-module': () => window.showModule(trigger.dataset.arg, trigger),
+		'start-mcq': () => window.startMCQ(trigger.dataset.topic, Number(trigger.dataset.count), trigger.dataset.difficulty || 'medium'),
+		'mark-complete': () => window.markComplete(trigger.dataset.arg),
+		'simulate-weak-area': () => window.simulateWeakArea(),
+		'start-mock': () => window.startMock(),
+		'show-analysis': () => window.showAnalysis(),
+		'set-source': () => window.setMCQSource(trigger.dataset.arg),
+		'close-mcq': () => window.closeMCQ(),
+		'next-mcq': () => window.nextMCQ(),
+		'submit-mcq': () => window.submitMCQ(),
+		'open-notebook': () => window.openMistakeNotebook(),
+		'close-notebook': () => window.closeNotebook(),
+		'clear-notebook': () => window.clearMistakeNotebook(),
+		'revise-now': () => window.reviseNow(),
+		'close-concept': () => window.closeConceptPopup()
+	};
+	if (handlers[trigger.dataset.action]) handlers[trigger.dataset.action]();
+});
+
+document.addEventListener('keyup', event => {
+	if (event.target.matches('[data-action="search-lessons"]')) window.searchLessons();
+});
+
 window.addEventListener('load', () => {
 	setupThemeToggle();
 	setupSearch();

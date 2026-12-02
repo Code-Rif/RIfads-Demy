@@ -602,6 +602,11 @@ body {
     text-decoration: underline;
 }
 
+.section-title-dark { color: #1f2937; }
+.section-subtitle-dark { color: #374151; }
+.auth-user { display: flex; align-items: center; gap: 1rem; }
+.auth-user-name { color: #667eea; font-weight: 700; }
+
 /* Premium visual layer: inspired by modern learning platforms while
    preserving the existing content, links and interactions. */
 :root {
