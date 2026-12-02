@@ -1,0 +1,529 @@
+BD Govt Job Prep Site — Cleanup & Redesign Prompt Pack
+Dec 1, 2026 · @Iffat
+How to use this pack
+Run the prompts in order, one per session or commit, and test the site after each one. A coding agent breaks things when it is asked to "clean everything" in one go. It stays safe when each prompt has one goal, a fence around what it may touch, and a check it must pass.
+Your last audit is the starting point: 82 issue occurrences, 5 HTML pages, 15 JS files and 4 inline scripts that all pass syntax checks. The main problems are missing assets, duplicate IDs, large HTML files mixing content, style and logic, duplicated Bank lessons, an incomplete BCS page, unwired MCQ buttons and empty sections.
+Golden rules for every prompt
+1.  One goal per prompt. "Fix duplicate IDs" is a prompt. "Clean the project" is not.
+2.  Say what must not change. URLs, visible content, quiz answers and working features stay as they are unless the prompt says otherwise.
+3.  Ask for a plan first on big changes. The agent lists the files it will touch and waits for your "go".
+4.  Small, reversible steps. Commit with git before and after each prompt, so any step can be undone.
+5.  Ask for proof. Each prompt ends with checks: pages load, console has no errors, the same number of questions exists before and after.
+6.  No new tools unless needed. Plain HTML, CSS and JavaScript stay the stack. No framework, no build step, no database for now.
+7.  Ask for a change report. Files changed, what moved where, anything it was unsure about.
+Order to run them
+Step
+Prompt
+Risk
+Why this order
+0
+Safety net (git, backup, baseline)
+None
+Lets you undo anything
+1
+Fix broken basics (assets, IDs, BCS header)
+Low
+Quick wins, no restructuring
+2
+Finish half-connected features (MCQ Start buttons, mistake notebook, analytics, filters)
+Low
+Your existing features then work end to end
+3
+Split CSS and JS out of HTML
+Medium
+Structure, content untouched
+4
+Move lessons and MCQs into JSON data
+Medium
+Ends duplication for good
+5
+Extract the Bank quiz engine for all pages
+Medium
+Reuses your strongest code everywhere
+6
+Design system and layout
+Low
+Consistent look
+7
+Mobile-first, Bangla-first UX
+Low
+Most BD users are on phones
+8
+Exam extras (negative marking, palette, bookmarks, demo test)
+Medium
+Adds only what is missing
+9
+Full verification
+None
+Proves nothing broke
+10
+Maintenance guide
+None
+Keeps it clean later
+Start from what you already have
+Your Bank page already has the hardest parts: the quiz engine, timer, results with explanations, progress tracking and the mistake notebook. The prompts fix how these connect and reuse them on BCS and IT. Nothing here is rebuilt from scratch.
+Feature
+Now
+What the prompts do
+Prompt
+Home page, course links (Bank, BCS, IT)
+Works
+Keep; restyle later
+6, 7
+Signup, login, logout
+Local demo in localStorage
+Keep, label it "local profile"; no real accounts yet
+3, 10
+Module tabs, lesson search, dark/light mode
+Works on Bank and IT
+Move into shared JS so BCS gets them too
+3, 5
+Mark Done, progress count and %
+Works; Bank duplicate IDs break badges
+Fix the IDs
+1
+Carousels, background and scroll animations
+Works
+Keep; respect reduced-motion on slow phones
+7
+Bank quiz: topics, random order, timer, auto-submit, results, explanations
+Works
+Extract it as the shared quiz engine
+5
+Practice stats, weak areas, Quick Mix mock test
+Works
+Keep; feed one analytics store
+2, 5
+Mistake notebook, repeated-mistake reminder
+Gap: direct Submit is not recorded
+Record mistakes from one function on every path
+2
+Adaptive difficulty
+Label changes only
+Rebuild the upcoming questions, or drop the label
+2
+Source filters (Mixed, Coaching, AI)
+Fall back silently to the full pool
+Show count per source; say when none exist
+2
+Videos and downloadable notes
+Many files missing
+Link real files or show "coming soon"
+1
+MCQ library (Video 1–3)
+1–2 render; 3 empty; 3 Start buttons dead
+Wire Start buttons to the engine; hide Video 3
+2
+Analytics dashboard
+Lesson updates overwrite real stats with estimates
+Keep real and estimated numbers separate
+2
+BCS course
+Basic shell with completion
+Rebuild on the Bank template and engine
+4, 5
+The one rule every prompt repeats: existing progress, stats and mistakes saved in the browser must still show after each change.
+What to learn from P2A, LiveMCQ and Udemy
+Take the exam flow from LiveMCQ, the course structure from P2A and the lesson experience from Udemy. Skip their commerce and marketing layers until your content is strong.
+Pattern
+Seen on
+Copy it as
+Priority
+Exam category chips (BCS Prelims, Written, Bank, Primary & NTRCA, Viva)
+P2A
+Filter chips on the home page and the question bank
+Now
+Free, timed demo exam with a progress counter ("প্রশ্ন ০১ / ২০")
+LiveMCQ
+A "Try a 20-question test" button on the home page, no login
+Now
+Answers with explanation and reference
+LiveMCQ
+Every MCQ in your JSON carries explanation and source
+Now
+Missed live exams can be taken later from an archive
+P2A, LiveMCQ
+Every model test stays available after its date
+Now
+Previous-year questions (BCS, Bank) by exam and year
+LiveMCQ
+A "Question bank" page filtered by exam, year and subject
+Now
+Course cards showing lessons, hours, price
+P2A
+Subject cards showing lessons, MCQ count, your progress
+Now
+Short FAQ and "start here" guidance
+P2A, LiveMCQ
+A "New here? Start with this" box per exam
+Now
+Curriculum outline with sections and lessons
+Udemy
+Each subject page lists chapters, then lessons, with ticks for done
+Now
+Progress bar and resume where you left off
+Udemy
+Progress saved in the browser (localStorage)
+Next
+Readiness score, heatmap, leaderboard
+LiveMCQ
+Weak-topic report after each test; leaderboard only once you have accounts
+Later
+Live job circular feed
+LiveMCQ
+A simple dated list of circulars, updated by hand
+Later
+Payments (bKash, Nagad via SSLCommerz), subscriptions, book shop
+P2A, LiveMCQ
+Leave out until there are users and a backend
+Later
+What makes yours different. Both sites are large commercial platforms with live classes and apps. Yours can win on being free, fast, clean and honest: correct answers with explanations, BD-syllabus-mapped topics, and pages that load instantly on a cheap phone.
+Udemy patterns are taken from its standard course page and player (curriculum, previews, progress, Q&A); I did not fetch a specific Udemy page for this.
+Target structure: simple and sustainable
+The whole site becomes a few page templates, one stylesheet set, one quiz engine and content stored as data files. Adding a new lesson or 50 new MCQs then means editing a JSON file, not copying HTML.
+Pages (keep to six)
+Page
+What it shows
+Home
+Exam chips, "Start here", free demo test, continue-where-you-left
+Course hub (Bank, BCS, IT; later Primary, NTRCA)
+Syllabus with mark distribution, subjects, model tests
+Subject / lesson
+Chapter list, lesson content, practice MCQs at the end
+Question bank
+Previous-year MCQs filtered by exam, year, subject
+Model test
+Timed exam, negative marking, result with explanations
+My progress
+Scores, weak topics, mistake notebook, bookmarks, analytics (stored in browser)
+Folder layout
+/
+├─ index.html              home
+├─ exam.html               one template, ?id=bcs | bank | primary
+├─ lesson.html             one template, ?id=bank-math-01
+├─ test.html               one template, ?id=bcs-model-01
+├─ bank.html               question bank
+├─ progress.html
+├─ assets/
+│  ├─ css/  tokens.css  base.css  components.css
+│  ├─ js/   app.js  quiz-engine.js  render.js  storage.js  utils.js
+│  └─ img/  (only images actually used)
+├─ data/
+│  ├─ exams.json            exam list, syllabus, marks
+│  ├─ lessons/bank/*.json   one file per lesson
+│  └─ mcq/bcs-44.json      questions grouped by exam/year or topic
+├─ README.md
+└─ CONTENT-GUIDE.md        how to add lessons and MCQs
+One MCQ record (the contract every page uses)
+{
+  "id": "bcs44-gk-012",
+  "exam": "BCS",
+  "year": 2022,
+  "subject": "Bangladesh Affairs",
+  "topic": "Constitution",
+  "question": "বাংলাদেশের সংবিধান কার্যকর হয় কবে?",
+  "options": ["১৬ ডিসেম্বর ১৯৭২", "৪ নভেম্বর ১৯৭২", "২৬ মার্চ ১৯৭১", "১৭ এপ্রিল ১৯৭১"],
+  "answer": 0,
+  "explanation": "গৃহীত ৪ নভেম্বর ১৯৭২, কার্যকর ১৬ ডিসেম্বর ১৯৭২।",
+  "source": "44th BCS Preliminary",
+  "difficulty": "easy"
+}
+Stack decision. Plain HTML, CSS and JavaScript with JSON files, served as a static site (GitHub Pages, Netlify or Cloudflare Pages, all free). No framework, no build step. The current login stays a local demo, labelled as such. Add a backend only when you need accounts, leaderboards or payments.
+Prompts 0–2: safety net and quick fixes
+These three prompts fix what is broken today without moving any files. Run them first; they are low risk and make every later step easier to check.
+Prompt 0: Safety net and baseline
+You are working on my static website for Bangladesh government job preparation
+(Bank, BCS and IT courses). It is plain HTML, CSS and JavaScript, with a local
+demo login in localStorage. The Bank page has a working quiz engine, timer,
+results, progress tracking and a mistake notebook. These must keep working.
+
+Goal: create a safety net and a baseline. Do NOT change any site files.
+
+1. If this is not a git repo, run git init and commit everything as "baseline".
+2. Create /docs/baseline.md recording, for every HTML page:
+   - its URL and <title>
+   - number of sections, lessons and MCQ questions it contains
+   - every JS and CSS file it loads, and every image/video/notes path
+   - console errors when opened in a browser
+3. Add a FEATURE INVENTORY to baseline.md, one row per feature: login,
+   module tabs, lesson search, theme toggle, Mark Done, progress %, carousels,
+   animations, quiz topic select, timer, auto-submit, results, practice stats,
+   Quick Mix, mistake notebook, reminders, adaptive difficulty, source filters,
+   MCQ library, analytics. For each: file and function names, the
+   localStorage keys it reads/writes, and status (works / partial / broken)
+   with the reason.
+4. List every missing file reference, duplicate id and empty section,
+   grouped by page, with line numbers.
+5. Draw the current file tree with sizes, and flag any file over 500 lines.
+
+Output: baseline.md plus a short summary in chat. Ask before changing anything.
+Prompt 1: Fix broken basics
+Read /docs/baseline.md first.
+
+Goal: fix only these issues, with the smallest possible edits:
+1. Missing assets: for each missing file, either point to the correct existing
+   file, or remove the reference if nothing uses it. Never invent new images. For missing videos or notes, show "coming soon" instead of a dead link.
+   List any you could not resolve.
+2. Duplicate ids (start with Bank, where they break Mark Done badges): make every id unique on its page. When you rename an id,
+   update every CSS selector, JS getElementById/querySelector and #anchor link
+   that uses it.
+3. The BCS page: add the missing <!DOCTYPE html>, <html lang="bn">, <head>,
+   <meta charset="UTF-8">, <meta name="viewport" content="width=device-width,
+   initial-scale=1">, and a <title>, matching the other pages.
+
+Rules:
+- Do not change visible text, layout, quiz questions or answers.
+- Do not move or rename files.
+- One git commit per numbered item.
+
+Prove it: re-run the baseline checks and show before/after counts for
+missing assets, duplicate ids and console errors. All must be 0 or explained.
+Prompt 2: Finish the half-connected features
+Read /docs/baseline.md first, especially the feature inventory.
+
+Goal: finish the half-connected features. Fix the wiring; do not redesign.
+
+1. MCQ library: connect the three standalone Start buttons to the existing
+   Bank quiz engine in practice mode. Hide Video 3 behind a "coming soon"
+   note until it has questions.
+2. Mistake notebook: record mistakes from ONE function that every path
+   calls: Next, direct Submit and timer auto-submit. If the same question
+   is wrong again, increase its count instead of adding a duplicate.
+3. Analytics: lesson-progress updates must never overwrite real quiz stats
+   with estimates. Store them under separate localStorage keys and label
+   any estimate as an estimate.
+4. Adaptive difficulty: when the label changes, rebuild the upcoming
+   questions at that difficulty. If there are not enough, say so and keep
+   the current queue.
+5. Source filters (Mixed / Coaching / AI): show how many questions each
+   source has. When a source has none, show a message instead of silently
+   using the full pool.
+6. Empty sections: for each, propose (a) fill from existing content,
+   (b) "coming soon", or (c) remove. Wait for my choice before (c).
+
+Rules: no new libraries; keep the current look; existing saved progress,
+stats and mistakes must still load (write a small migration if a key
+changes).
+Prove it: for each item, the steps you clicked and what happened; question
+counts per page unchanged from baseline.md.
+Prompts 3–5: restructure without breaking
+These prompts remove the code smells: big mixed HTML files, duplicated Bank lessons and a strong quiz engine that only the Bank page can use. Each one asks for a plan first, because they move code.
+Prompt 3: Separate content, style and logic
+Goal: split each large HTML file into structure, style and behaviour,
+with zero visible change.
+
+Step 1 — PLAN ONLY. Show me:
+- every <style> block and inline style="" that will move, and where to
+- every inline <script> and onclick="" that will move, and where to
+- which CSS rules are duplicated across pages and will be merged
+Wait for my "go".
+
+Step 2 — after I say go:
+- Move CSS into assets/css/base.css (shared) and components.css.
+  Put colors, fonts, spacing as CSS variables in assets/css/tokens.css.
+- Move JS into assets/js/, one file per job. Replace onclick="" with
+  addEventListener. Load scripts with <script defer>.
+- Keep every class name and id the same unless it was a duplicate.
+
+Rules: same text, same layout, same behaviour. No framework.
+Prove it: screenshot or describe each page before/after, confirm no
+console errors, and list line counts of each HTML file before/after.
+Prompt 4: Move lessons and MCQs into data files
+Goal: lessons and questions live in JSON, pages only display them.
+
+Step 1 — PLAN ONLY:
+- Find every lesson and every MCQ in the HTML and JS files.
+- Find duplicated Bank lessons: show each pair, which differences exist,
+  and which version you propose to keep (the more complete one).
+- Propose the JSON schema. Use this MCQ shape:
+  {id, exam, year, subject, topic, question, options[4], answer (index),
+   explanation, source, difficulty}
+  and for lessons: {id, exam, subject, chapter, title, order, body (HTML),
+   mcqIds[]}.
+Wait for my "go" and my decision on each duplicate.
+
+Step 2 — after go:
+- Write data/exams.json, data/lessons/<exam>/<id>.json, data/mcq/*.json.
+- Write a small assets/js/render.js that fetches the JSON and builds the
+  same HTML the page has today.
+- Keep Bangla text exactly as written. Use UTF-8.
+
+Prove it: a script that counts lessons and MCQs before and after —
+numbers must match (minus the duplicates I approved removing). Validate
+every JSON file parses, every answer index is 0–3, and no id repeats.
+Prompt 5: Extract the Bank quiz engine for every page
+Read /docs/baseline.md first.
+
+Goal: the existing Bank quiz code becomes the ONE quiz engine for the whole
+site (Bank, BCS, IT, MCQ library, model tests). Extract it; do not rewrite it.
+
+Step 1 — PLAN ONLY: list the Bank quiz functions, the DOM ids they depend
+on, and the localStorage keys they use. Propose how to move them into
+assets/js/quiz-engine.js with one entry point:
+  startQuiz({ questions, mode: "practice" | "exam", timeLimitMin,
+              negativeMark, shuffle, source, container })
+Wait for my "go".
+
+Step 2 — after go:
+- Move the code with its current behaviour: topic select, random order,
+  Next / Submit / cancel, timer and auto-submit, results with explanations,
+  practice stats, weak areas, Quick Mix, mistake notebook, reminders.
+- Remove hard-coded page ids; the engine builds its UI inside `container`.
+- Keep the same localStorage keys so existing progress survives.
+- Fire a "quiz:finished" event {score, correct, wrong, skipped, byTopic}
+  that analytics and the mistake notebook listen to.
+- Switch Bank to the engine first and test it. Then BCS, IT and the MCQ
+  library, one commit each. Delete old quiz copies only at the end.
+
+Prove it: the same Bank quiz with the same answers gives the same score
+before and after; old stats and mistakes still show; list files removed.
+Prompts 6–8: design, mobile UX and exam features
+Run these only after Prompt 5, when every page uses the same CSS and quiz engine. Then one change to tokens.css or quiz-engine.js improves the whole site.
+Prompt 6: Design system
+Goal: a calm, consistent, professional look across all pages,
+using only assets/css/tokens.css, base.css and components.css.
+
+Define in tokens.css:
+- colors: one brand color, one accent, success/green, error/red, neutral
+  grays; light and dark theme via [data-theme]; text contrast ≥ 4.5:1
+- type: Bangla-first font stack "Noto Sans Bengali", "Hind Siliguri",
+  system-ui; body 16–18px, line-height 1.6
+- spacing scale (4, 8, 12, 16, 24, 32, 48), radius, shadow
+
+Build components once and reuse them: header + nav, exam chip, subject
+card, lesson layout with side outline, MCQ card, result panel, progress
+bar, button (primary/secondary), empty state, footer.
+
+Rules: no CSS framework; no inline styles; delete CSS that nothing uses.
+Show me a /styleguide.html page with every component before applying it
+to real pages. Then apply page by page.
+Prompt 7: Mobile-first, Bangla-first UX
+Goal: the site works best on a cheap Android phone on slow 4G.
+
+- Design at 360px width first, then tablet and desktop.
+- Bottom tab bar on mobile: Home, Exams, Practice, Question bank, Progress.
+- Tap targets ≥ 44px; no hover-only features; no horizontal scroll.
+- Bangla UI labels, English exam names (BCS, NTRCA); option for Bengali
+  digits in scores and timers.
+- Home page order: exam chips → "Continue where you left" → free 20-question
+  demo test → subjects → "New here? Start here" → short FAQ.
+- Each subject page: chapter outline with done ticks (like a course
+  curriculum), lesson, then 5–10 practice MCQs.
+- Performance: total page weight under 300 KB before content data; lazy-load
+  images; system fonts fallback; no blocking scripts.
+- Accessibility: semantic headings, labels on buttons, visible focus;
+  respect prefers-reduced-motion for the background animations and carousels.
+- Keep the dark/light toggle and its saved preference.
+
+Prove it: Lighthouse mobile scores (Performance, Accessibility, Best
+Practices, SEO) for every page, target ≥ 90 each.
+Prompt 8: Exam extras on top of what exists
+Goal: model tests that feel like the real exam. Timer, auto-submit,
+results, explanations and weak areas already exist in quiz-engine.js.
+Reuse them and add only what is missing.
+
+1. Per-test settings in data (exams.json): number of questions, time limit,
+   negative mark per wrong answer (e.g. 0.5 for BCS preliminary — keep it
+   configurable, never hard-coded), subject mix.
+2. Exam screen: question palette (answered / skipped / marked for review)
+   and a "Submit" confirmation.
+3. Result: show the negative-mark deduction and a subject-wise breakdown
+   next to the existing score and explanations.
+4. Weak topics: each gets a "Practice this topic" button (reuse the
+   mistake notebook's topic practice).
+5. Bookmark any question; "Wrong answers only" retry from the notebook.
+6. Question bank page: filter by exam, year, subject, topic, source; search.
+7. A free 20-question demo test on the home page, no login needed.
+
+Rules: no backend, no payments; the local login stays a demo. Don't change
+existing questions. All storage goes through assets/js/storage.js with
+try/catch.
+Prove it: run a test with known answers and show the score matches a hand
+calculation, including negative marks.
+Prompts 9–10: verify and keep it clean
+Prompt 9 proves the cleanup broke nothing; Prompt 10 makes sure the site stays clean as you add content. Re-run Prompt 9 after any big change.
+Prompt 9: Full verification
+Goal: prove the site works. Do not change site files; only add tests/tools.
+
+Create /tools/check.js (Node, no dependencies) that:
+- validates every JSON in /data: parses, required fields present, answer
+  index valid, no duplicate ids, every lesson's mcqIds exist
+- finds missing asset references and duplicate ids in every HTML page
+- reports counts of lessons and MCQs per exam
+
+Then in a real browser (Playwright if available):
+- open every page at 360px and 1280px, record console errors
+- click through one practice quiz and one model test per exam
+- check the result score against the expected value
+- re-test every row of the feature inventory in baseline.md; no feature
+  that worked before may now be partial or broken
+- confirm saved progress, stats and mistakes from before still load
+
+Compare with /docs/baseline.md and give me a table:
+check | before | after | pass/fail.
+List anything you could not verify, plainly.
+Prompt 10: Maintenance guide
+Goal: anyone (including me in 6 months) can add content without making
+a mess.
+
+Write:
+1. README.md — what the site is, folder layout, how to run locally
+   (python -m http.server), how to deploy, how to run tools/check.js.
+2. CONTENT-GUIDE.md — how to add a lesson, add MCQs, add a model test,
+   add a new exam, with a copy-paste JSON template for each, and the
+   rules (unique id format, Bangla in UTF-8, always add explanation
+   and source).
+3. CONTRIBUTING rules at the top of README:
+   - no inline styles or scripts
+   - no copy-pasted HTML pages; use the templates
+   - no file over ~300 lines; split it
+   - run tools/check.js before every commit
+
+Keep each file short and practical. No marketing text.
+Routine after the cleanup. Every new batch of MCQs goes into a JSON file, then you run node tools/check.js, then you commit. That loop is what keeps the project clean.
+Reusable prompt template and checklist
+Use this template for any new change, so every prompt has a goal, a fence and a proof. Paste the "Project context" block at the top of every new session.
+Project context (paste first in every session)
+Project: free Bangladesh government job preparation website (Bank, BCS,
+IT now; Primary and NTRCA later). Audience: students on mobile phones,
+Bangla-first.
+Stack: plain HTML/CSS/JS, JSON data in /data, static hosting. No framework,
+no build step, no backend. Login is a local demo in localStorage.
+Working features to protect: Bank quiz engine (topics, random order, timer,
+auto-submit, results, explanations), practice stats and weak areas, Quick
+Mix, mistake notebook and reminders, Mark Done progress, module tabs,
+lesson search, dark/light mode, carousels.
+Structure: page templates in root, CSS in assets/css (tokens/base/
+components), JS in assets/js (quiz-engine, render, storage, utils).
+Principles: simple over clever; one source of truth for each thing;
+never break existing content, answers or saved progress; small commits.
+Template for any new change
+Goal: <one sentence, one outcome>
+Context: <which pages/files this touches, and why I want it>
+In scope: <exact files or features>
+Out of scope / must not change: <URLs, content, answers, look, other files>
+Constraints: no new libraries; reuse existing components and quiz-engine.js
+Process: show a plan and the files you will touch, wait for "go",
+         then commit in small steps
+Done when: <checks that must pass, e.g. tools/check.js clean, no console
+           errors, question counts unchanged, works at 360px>
+Report: files changed, what moved where, anything uncertain
+Bad prompt vs good prompt
+Bad
+Good
+"Clean up my project and make it professional"
+"Move all inline styles in bank.html into components.css. Keep the look identical. Show the plan first."
+"Fix the quiz"
+"On bcs.html, the option buttons in section 3 do nothing on click. Connect them to quiz-engine.js in practice mode. Don't change the questions."
+"Make it like LiveMCQ"
+"Add a 20-question timed demo test on the home page using quiz-engine.js exam mode, no login, 15-minute limit."
+Before you accept any change
+[ ] The agent showed a plan and I approved it
+[ ] Lesson and MCQ counts are the same as before (or the difference is explained)
+[ ] node tools/check.js passes
+[ ] No console errors on the pages touched
+[ ] Checked on a phone-width screen (360px)
+[ ] Committed with a clear message
+Sources
+• P2A Academy home page (opened 1 Dec 2026)
+• LiveMCQ web home page (opened 1 Dec 2026)

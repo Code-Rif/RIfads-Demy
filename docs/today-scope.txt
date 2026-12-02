@@ -1,0 +1,10 @@
+﻿Project working agreement — 2026-12-01
+Source: docs/cleanup-prompt-pack.txt (full user-provided pack).
+User requested remembering the pack, not starting implementation yet.
+Today: first two steps, interpreted in pack order as Prompt 0 (safety net and baseline) then Prompt 1 (broken basics). If user means numbered Prompts 1 and 2, clarify before extending scope.
+Prompt 0: baseline and feature inventory, asset/ID/empty-section audit; do not alter site files.
+Prompt 1: missing assets with coming-soon states, unique IDs and matching references, complete BCS document header.
+Preserve URLs, content, question answers, working behavior, and existing localStorage progress/stats/mistakes. Plain HTML/CSS/JS; no framework, build step or backend.
+Use small reversible changes and git checkpoints. Follow pack approval gates; present plan and touched files before implementation. Test after each step and report evidence and unverified items honestly.
+Later prompts are deferred. Pack target architecture describes future work, not the current project.
+Earlier audit is preliminary static/HTTP evidence, not full browser verification.
