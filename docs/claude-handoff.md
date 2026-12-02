@@ -17,7 +17,7 @@ The old IT page is intentionally archived at `archive/it.html`. It is not part o
 
 ## 2. Current Git state
 
-The working tree was clean when this handoff was prepared.
+The tracked working tree was clean when this handoff was updated. An unrelated untracked utility, `Make-Code-Only-Zip.ps1`, was preserved and excluded from project commits.
 
 Current HEAD:
 
@@ -254,23 +254,26 @@ Future changes must verify these counts rather than trusting old visible labels.
 
 ## 8. Known limitations and risks
 
-These are existing limitations recorded from source inspection and should be treated as real work remaining:
+Prompt 3's structural and browser verification is complete. A deeper Muse audit found product-integrity work that remains:
 
-- The full browser interaction matrix is not complete.
-- Console-error status is not proven as zero on every page.
-- The local demo passwords remain plain text by design for now.
-- Some lesson, video, and note content is placeholder or unavailable.
-- Mistake recording is incomplete for some quiz submission paths.
-- Some adaptive difficulty behavior changes labels without fully changing the next question queue.
-- Some MCQ library buttons and count labels need browser verification or follow-up wiring.
-- Analytics and lesson progress have known interaction between estimated values and persisted quiz statistics.
-- Mobile homepage verification still needs a reliable 360px Chrome run.
+- One live PDF button exposes a private `file:///E:/...` path.
+- `progress.js` invents estimated accuracy and weak topics while `mcq-core.js` writes real values to the same widgets.
+- Fifteen missing topic arrays cause 18 live Start buttons to generate a fake fallback question.
+- Quiz timers use requested counts instead of the number of loaded questions.
+- Skipped questions are blocked by Next and mislabeled as Wrong after early submission.
+- Nine topics containing 104 questions have no source metadata.
+- All 354 questions receive synthetic difficulty labels based on array position.
+- Seven localStorage JSON reads are not protected against malformed data.
+- Demo passwords remain plain text and need a visible demo-only UI notice.
+- The unused IT catalog and two empty JavaScript directories remain.
+
+See `docs/muse-audit-verification.md` for exact evidence, corrections and the A1-A4 work queue.
 
 Do not silently fix unrelated behavior while performing a structural prompt. Keep each prompt’s scope isolated and commit it separately.
 
 ## 9. Recommended next action
 
-Prompt 3 is complete. Prepare the Prompt 4 plan only and wait for approval if the prompt pack requires it. Do not begin another broad cleanup before that plan is reviewed.
+Complete A1, A2, A3 and A4 from `docs/muse-audit-verification.md` in that order. Then prepare the Prompt 4 plan and wait for its required approval. Prompt 4 implementation has not started.
 
 ## 10. Guidance for future Claude sessions
 
