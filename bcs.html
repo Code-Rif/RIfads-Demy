@@ -31,26 +31,7 @@
 <br>
 <a href="index.html"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#left"></use></svg> Back to Home</a>
 
-<script>
-    const lessonId = "lesson-bcs-bangla";
-    const button = document.getElementById("btn-bcs-bangla");
-
-    button.addEventListener("click", function () {
-        localStorage.setItem(lessonId, "completed");
-        updateStatus();
-    });
-
-    function updateStatus() {
-        const status = document.getElementById("status-" + lessonId);
-        if (localStorage.getItem(lessonId) === "completed") {
-            status.innerHTML = " ✅ Completed";
-            status.style.color = "green";
-        }
-    }
-
-    // Load saved progress on page load
-    updateStatus();
-</script>
+<script src="assets/js/pages/bcs.js" defer></script>
 
 </body>
 
