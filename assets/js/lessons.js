@@ -21,3 +21,28 @@ export const bankLessonIds = [
   'lesson-vocab','lesson-grammar','lesson-comprehension','lesson-error-detection',
   'lesson-banking-awareness','lesson-central-bank','lesson-economy','lesson-financial-news'
 ];
+
+// search.js: For search/filter UI logic
+export function setupSearch() {
+	const searchBox = document.getElementById('searchBox');
+	if (!searchBox) return;
+
+	window.searchLessons = () => {
+		const q = searchBox.value.toLowerCase();
+		document.querySelectorAll('.lesson').forEach(lsn => {
+			const match = lsn.textContent.toLowerCase().includes(q);
+			lsn.style.display = match ? 'block' : 'none';
+		});
+	};
+}
+
+// tabs.js: Tabbed UI components
+export function setupTabs() {
+	window.showModule = (id, btn) => {
+		document.querySelectorAll('.module').forEach(m => m.classList.remove('active'));
+		const target = document.getElementById(id);
+		if (target) target.classList.add('active');
+		document.querySelectorAll('.module-tabs button').forEach(b => b.classList.remove('active'));
+		if (btn) btn.classList.add('active');
+	};
+}

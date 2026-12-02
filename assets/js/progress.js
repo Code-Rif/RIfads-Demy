@@ -1,5 +1,5 @@
 // progress.js: Track user progress
-import { bankLessonIds } from '../data/lessons.js';
+import { bankLessonIds } from './lessons.js';
 
 const lessons = bankLessonIds;
 

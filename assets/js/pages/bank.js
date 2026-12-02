@@ -1,14 +1,11 @@
 // main.js: Entry point for app logic
-import '../data/lessons.js';
+import { setupSearch, setupTabs } from '../lessons.js';
 import { questionBank } from '../data/questionBank.js';
-import { setupThemeToggle } from '../ui/theme.js';
-import { setupSearch } from '../ui/search.js';
-import { setupCarousel } from '../ui/carousel.js';
-import { setupTabs } from '../ui/tabs.js';
-import { setupScrollAnimations } from '../ui/scroll-animations.js';
-import { setupProgress } from '../storage/progress.js';
-import { setupMistakeNotebook } from '../storage/mistakes.js';
-import { setupMCQ } from '../mcq/mcq-core.js';
+import { setupThemeToggle } from '../theme.js';
+import { setupCarousel } from '../carousel.js';
+import { setupScrollAnimations } from '../nav.js';
+import { setupProgress } from '../progress.js';
+import { setupMCQ, setupMistakeNotebook } from '../mcq/mcq-core.js';
 
 document.addEventListener('click', event => {
 	const trigger = event.target.closest('[data-action]');
