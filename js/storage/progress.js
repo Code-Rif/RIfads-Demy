@@ -38,8 +38,11 @@ function updateProgress() {
 	if (weakAreas) weakAreas.textContent = completed < 5 ? 'বাংলা ব্যাকরণে মনোযোগ দিন' : 'Keep drilling mocks';
 	const dashWeak = document.getElementById('dashWeak');
 	if (dashWeak) dashWeak.textContent = completed < 5 ? 'Percentage' : 'Seating';
+	const estimate = completed < 6 ? 'Est. 62%' : 'Est. 78%';
+	localStorage.setItem('lesson-progress-estimate', JSON.stringify({ value: estimate, completed, updatedAt: new Date().toISOString() }));
 	const dashAccuracy = document.getElementById('dashAccuracy');
-	if (dashAccuracy) dashAccuracy.textContent = completed < 6 ? 'Est. 62%' : 'Est. 78%';
+	const quizStats = JSON.parse(localStorage.getItem('mcq-stats') || '{}');
+	if (dashAccuracy && !Object.keys(quizStats).length) dashAccuracy.textContent = estimate;
 }
 
 function markComplete(id) {

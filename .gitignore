@@ -1,0 +1,5 @@
+.vscode/
+docs/*.png
+docs/*backup*.zip
+docs/backup/
+docs/screenshots/

@@ -33,9 +33,7 @@ function buildQuestionSet(topic, count, difficulty = 'medium', sourceFilter = 'm
 
 	if (sourceFilter && sourceFilter !== 'mixed') {
 		const filtered = base.filter(q => q.source === sourceFilter);
-		if (filtered.length) {
-			base = filtered;
-		}
+		base = filtered;
 	}
 
 	// For topics where we want full-pool randomization (no adaptive difficulty filter), keep all as medium.
@@ -64,6 +62,19 @@ function buildQuestionSet(topic, count, difficulty = 'medium', sourceFilter = 'm
 	}
 	const selected = shuffled.slice(0, Math.min(count, shuffled.length));
 	return selected.map(item => ({ ...item }));
+}
+
+function getSourceCounts(topic) {
+	const base = topic === 'Quick Mix' ? Object.values(questionBank).flat().filter(Boolean) : (questionBank[topic] || []);
+	return { mixed: base.length, coaching: base.filter(q => q.source === 'coaching').length, ai: base.filter(q => q.source === 'ai').length };
+}
+
+function showSourceCounts(topic) {
+	const counts = getSourceCounts(topic);
+	document.querySelectorAll('.mcq-source-toggle button').forEach(btn => {
+		const label = btn.dataset.source === 'mixed' ? 'Mixed' : btn.dataset.source === 'coaching' ? 'Coaching' : 'AI';
+		btn.textContent = `${label} (${counts[btn.dataset.source]})`;
+	});
 }
 
 function renderQuestion() {
@@ -127,6 +138,7 @@ function nextMCQ() {
 	if (sel === null) { alert('Select an option to continue.'); return; }
 
 	const currentQ = mcqState.questions[mcqState.index];
+	const previousDifficulty = mcqState.difficulty;
 	const isCorrect = sel === currentQ.answer;
 
 	if (isCorrect) {
@@ -140,7 +152,6 @@ function nextMCQ() {
 	} else {
 		mcqState.consecutiveWrong++;
 		mcqState.consecutiveRight = 0;
-		trackMistake(currentQ, mcqState.topic);
 		if (mcqState.consecutiveWrong >= 3 && mcqState.difficulty !== 'easy') {
 			mcqState.difficulty = mcqState.difficulty === 'hard' ? 'medium' : 'easy';
 			mcqState.consecutiveWrong = 0;
@@ -148,6 +159,7 @@ function nextMCQ() {
 		}
 		checkRepeatedMistake(currentQ);
 	}
+	if (previousDifficulty !== mcqState.difficulty) rebuildUpcomingQuestions();
 
 	document.getElementById('mcqTopic').innerHTML = `${mcqState.topic} MCQ <span class="difficulty-indicator difficulty-${mcqState.difficulty}">${getDifficultyEmoji(mcqState.difficulty)} ${mcqState.difficulty.toUpperCase()}</span>`;
 
@@ -159,6 +171,17 @@ function nextMCQ() {
 	}
 }
 
+function rebuildUpcomingQuestions() {
+	const remainingCount = mcqState.questions.length - mcqState.index - 1;
+	if (remainingCount <= 0) return;
+	const upcoming = buildQuestionSet(mcqState.topic, remainingCount, mcqState.difficulty, mcqState.sourceFilter);
+	if (upcoming.length < remainingCount) {
+		alert('Not enough questions at this difficulty. The current queue will continue.');
+		return;
+	}
+	mcqState.questions = [...mcqState.questions.slice(0, mcqState.index + 1), ...upcoming];
+}
+
 function submitMCQ() {
 	captureSelection();
 	stopTimer();
@@ -168,7 +191,7 @@ function submitMCQ() {
 		const sel = mcqState.answers[idx];
 		if (sel === null) { skipped++; }
 		else if (sel === q.answer) { correct++; }
-		else { wrong++; }
+		else { wrong++; trackMistake(q, mcqState.topic); }
 		breakdown.push({
 			q: q.q,
 			selected: sel,
@@ -297,6 +320,11 @@ function showAnalysis() {
 
 function startMCQ(topic, count, startDifficulty = 'medium', sourceFilter = 'mixed') {
 	const chosenFilter = sourceFilter || mcqState.sourceFilter || 'mixed';
+	const sourceCounts = getSourceCounts(topic);
+	if (chosenFilter !== 'mixed' && sourceCounts[chosenFilter] === 0) {
+		alert(`No ${chosenFilter} questions are available for ${topic}.`);
+		return;
+	}
 	const questions = buildQuestionSet(topic, count, startDifficulty, chosenFilter);
 	mcqState = {
 		topic,
@@ -319,6 +347,7 @@ function startMCQ(topic, count, startDifficulty = 'medium', sourceFilter = 'mixe
 	if (modal) modal.style.display = 'flex';
 	document.body.style.overflow = 'hidden';
 	updateSourceButtons(chosenFilter);
+	showSourceCounts(topic);
 	renderQuestion();
 	startTimer();
 }
