@@ -156,7 +156,9 @@
             </div>
             <div class="notes">শব্দের শ্রেণিবিভাগ: গঠন অনুসারে (মৌলিক ও সাধিত), অর্থ অনুসারে (যৌগিক, রূঢ়ি ও যোগরূঢ়), উৎপত্তি অনুসারে (তৎসম, অর্ধতৎসম, তদ্ভব, দেশি, বিদেশি)।</div>
             <div class="actions">
-                <a class="btn download" href="file:///E:/BANK%20JOB%20PREP/Bangla%20Grammar%2001/Pdf/%E0%A6%B6%E0%A6%AC%E0%A7%8D%E0%A6%A6%E0%A7%87%E0%A6%B0_%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%87%E0%A6%A3%E0%A6%BF%E0%A6%AC%E0%A6%BF%E0%A6%AD%E0%A6%BE%E0%A6%97_%E0%A7%A6%E0%A7%A7_edited_Copy.pdf" download><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস</a>
+                <!-- TODO: replace href with Google Drive link -->
+                <button type="button" class="btn download" data-action="pdf-coming-soon" aria-describedby="pdfNoteVideo1"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#download"></use></svg> PDF নোটস — coming soon</button>
+                <p class="pdf-note is-hidden" id="pdfNoteVideo1">এই PDF-এর লিংক শীঘ্রই যোগ করা হবে। (The PDF link for this lesson will be added soon.)</p>
                 <button class="btn primary" data-action="start-mcq" data-topic="শব্দের শ্রেণিবিভাগ" data-count="20"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#play"></use></svg> MCQ (20)</button>
                 <button class="btn success" data-action="mark-complete" data-arg="lesson-number-system"><svg class="an-icon" aria-hidden="true"><use href="assets/brand/icons.svg#check"></use></svg> Mark Done</button>
             </div>
@@ -624,7 +626,7 @@
             <h4>Section Analysis</h4>
             <p>Section-wise score and time spent after each mock.</p>
             <button class="btn download" data-action="show-analysis">View Demo</button>
-        </div>
+            <p class="analysis-note" id="analysisNote" aria-live="polite"></p>        </div>
     </div>
 
     <div class="dashboard">

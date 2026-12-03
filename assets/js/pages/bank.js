@@ -18,6 +18,12 @@ document.addEventListener('click', event => {
 		'simulate-weak-area': () => window.simulateWeakArea(),
 		'start-mock': () => window.startMock(),
 		'show-analysis': () => window.showAnalysis(),
+		'pdf-coming-soon': () => {
+			// A1 placeholder: the Video 1 PDF has no Drive link yet, so the
+			// button reveals an inline note instead of a broken file:/// link.
+			const note = document.getElementById('pdfNoteVideo1');
+			if (note) note.classList.remove('is-hidden');
+		},
 		'set-source': () => window.setMCQSource(trigger.dataset.arg),
 		'close-mcq': () => window.closeMCQ(),
 		'next-mcq': () => window.nextMCQ(),

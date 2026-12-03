@@ -8,8 +8,7 @@
 
 // Initialize users array from localStorage
 function getUsers() {
-    const users = localStorage.getItem('learnhub_users');
-    return users ? JSON.parse(users) : [];
+    try { const users = localStorage.getItem('learnhub_users'); return users ? JSON.parse(users) : []; } catch (e) { return []; }
 }
 
 function saveUsers(users) {
@@ -17,18 +16,35 @@ function saveUsers(users) {
 }
 
 function getCurrentUser() {
-    const user = localStorage.getItem('learnhub_current_user');
-    return user ? JSON.parse(user) : null;
+    try { const user = localStorage.getItem('learnhub_current_user'); return user ? JSON.parse(user) : null; } catch (e) { return null; }
 }
 
 function setCurrentUser(user) {
     localStorage.setItem('learnhub_current_user', JSON.stringify(user));
 }
 
+// Inline form errors (B4): auth messages render inside the modal instead
+// of native pop-up dialogs. Success needs no pop-up — the header UI changes
+// to the logged-in state, which is the confirmation.
+function showAuthError(form, message) {
+    const errorEl = form.querySelector('.auth-error');
+    if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.add('is-visible');
+    }
+}
+
+function clearAuthError(form) {
+    const errorEl = form ? form.querySelector('.auth-error') : null;
+    if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.remove('is-visible');
+    }
+}
+
 function logout() {
     localStorage.removeItem('learnhub_current_user');
     updateAuthUI();
-    alert('You have been logged out successfully!');
 }
 
 // Update UI based on authentication state
@@ -54,6 +70,8 @@ function updateAuthUI() {
 // Modal Functions
 function openModal(type) {
     const modal = document.getElementById(type + 'Modal');
+    if (!modal) return;
+    clearAuthError(modal.querySelector('form'));
     modal.classList.add('active');
 }
 
@@ -85,7 +103,7 @@ function handleLogin(event) {
 
     // Validation
     if (!email || !password) {
-        alert('⚠️ Please fill in all fields');
+        showAuthError(event.target, '⚠️ Please fill in all fields');
         return;
     }
 
@@ -94,13 +112,13 @@ function handleLogin(event) {
     const user = users.find(u => u.email === email);
 
     if (!user) {
-        alert('❌ User not found. Please sign up first.');
+        showAuthError(event.target, '❌ User not found. Please sign up first.');
         return;
     }
 
     // Check password (WARNING: Not secure in production!)
     if (user.password !== password) {
-        alert('❌ Incorrect password. Please try again.');
+        showAuthError(event.target, '❌ Incorrect password. Please try again.');
         return;
     }
 
@@ -110,7 +128,6 @@ function handleLogin(event) {
         email: user.email
     });
 
-    alert(`✅ Welcome back, ${user.name}!`);
     closeModal('login');
     updateAuthUI();
     event.target.reset();
@@ -125,25 +142,25 @@ function handleSignup(event) {
 
     // Validation
     if (!name || !email || !password) {
-        alert('⚠️ Please fill in all fields');
+        showAuthError(event.target, '⚠️ Please fill in all fields');
         return;
     }
 
     if (password.length < 6) {
-        alert('⚠️ Password must be at least 6 characters long');
+        showAuthError(event.target, '⚠️ Password must be at least 6 characters long');
         return;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
-        alert('⚠️ Please enter a valid email address');
+        showAuthError(event.target, '⚠️ Please enter a valid email address');
         return;
     }
 
     // Check if user already exists
     const users = getUsers();
     if (users.find(u => u.email === email)) {
-        alert('❌ This email is already registered. Please login instead.');
+        showAuthError(event.target, '❌ This email is already registered. Please login instead.');
         return;
     }
 
@@ -165,7 +182,6 @@ function handleSignup(event) {
         email: newUser.email
     });
 
-    alert(`✅ Account created successfully! Welcome, ${name}!`);
     closeModal('signup');
     updateAuthUI();
     event.target.reset();

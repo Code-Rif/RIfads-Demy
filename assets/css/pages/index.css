@@ -1096,3 +1096,7 @@ body.an-index .footer .an-brand small,body.an-index .footer-links a,body.an-inde
  body.an-index .stat-item { padding:10px 12px; }
  body.an-index .courses-grid { grid-template-columns:1fr; }
 }
+
+/* Inline auth errors (replaces alert() popups in auth.js). */
+.auth-error { display: none; margin: 0 0 1rem; color: #b91c1c; font-weight: 600; font-size: 0.95rem; }
+.auth-error.is-visible { display: block; }

@@ -3,6 +3,13 @@ import { questionBank } from '../data/questionBank.js';
 
 const mcqStatsKey = 'mcq-stats';
 
+// Safe localStorage JSON read: a corrupted value must never crash the page.
+function readJSON(key, fallback) {
+	try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+	catch (e) { return fallback; }
+}
+
+
 let mcqState = {
 	topic: '',
 	questions: [],
@@ -15,17 +22,9 @@ let mcqState = {
 	consecutiveRight: 0
 };
 
-function getDifficultyEmoji(diff) {
-	return diff === 'easy' ? '🟢' : diff === 'medium' ? '🟡' : '🔴';
-}
-
 function buildQuestionSet(topic, count, difficulty = 'medium', sourceFilter = 'mixed') {
 	let base = questionBank[topic] && questionBank[topic].length ? questionBank[topic] : questionBank['Quick Mix'];
-	if (!base.length) {
-		base = [
-			{ q: `${topic}: Find the correct option.`, options: ['Option A', 'Option B', 'Option C', 'Option D'], answer: 0, explain: 'Use provided topic notes to choose best answer.', difficulty: 'medium' }
-		];
-	}
+	if (!base.length) return [];
 	if (topic === 'Quick Mix') {
 		base = Object.values(questionBank).flat().filter(Boolean);
 	}
@@ -33,11 +32,6 @@ function buildQuestionSet(topic, count, difficulty = 'medium', sourceFilter = 'm
 	if (sourceFilter && sourceFilter !== 'mixed') {
 		const filtered = base.filter(q => q.source === sourceFilter);
 		base = filtered;
-	}
-
-	// For topics where we want full-pool randomization (no adaptive difficulty filter), keep all as medium.
-	if (topic === 'ধ্বনি ও বর্ণ') {
-		base = base.map(q => ({ ...q, difficulty: 'medium' }));
 	}
 
 	base = base.map((q, idx) => ({
@@ -104,21 +98,10 @@ function captureSelection() {
 	return val;
 }
 
-function showDifficultyChange(direction) {
-	const msg = direction === 'up'
-		? '📈 Difficulty increased! You\'re doing great!'
-		: '📉 Difficulty adjusted. Let\'s build your confidence!';
-
-	const toast = document.createElement('div');
-	toast.className = 'difficulty-toast';
-	toast.textContent = msg;
-	document.body.appendChild(toast);
-	setTimeout(() => toast.remove(), 2000);
-}
-
 function nextMCQ() {
 	const sel = captureSelection();
-	if (sel === null) { alert('Select an option to continue.'); return; }
+	// Skipping is allowed: an unanswered question is recorded as skipped
+	// (null) and is saved to the Mistake Notebook at submit.
 
 	const currentQ = mcqState.questions[mcqState.index];
 	const previousDifficulty = mcqState.difficulty;
@@ -130,7 +113,8 @@ function nextMCQ() {
 		if (mcqState.consecutiveRight >= 3 && mcqState.difficulty !== 'hard') {
 			mcqState.difficulty = mcqState.difficulty === 'easy' ? 'medium' : 'hard';
 			mcqState.consecutiveRight = 0;
-			showDifficultyChange('up');
+			// No difficulty toast/badge: the level labels are not real data,
+			// so the adaptive shift stays silent (selection only, no display).
 		}
 	} else {
 		mcqState.consecutiveWrong++;
@@ -138,13 +122,13 @@ function nextMCQ() {
 		if (mcqState.consecutiveWrong >= 3 && mcqState.difficulty !== 'easy') {
 			mcqState.difficulty = mcqState.difficulty === 'hard' ? 'medium' : 'easy';
 			mcqState.consecutiveWrong = 0;
-			showDifficultyChange('down');
+			// Silent adaptive shift (see above): no difficulty toast/badge.
 		}
-		checkRepeatedMistake(currentQ);
+		checkRepeatedMistake(currentQ, mcqState.topic);
 	}
 	if (previousDifficulty !== mcqState.difficulty) rebuildUpcomingQuestions();
 
-	document.getElementById('mcqTopic').innerHTML = `${mcqState.topic} MCQ <span class="difficulty-indicator difficulty-${mcqState.difficulty}">${getDifficultyEmoji(mcqState.difficulty)} ${mcqState.difficulty.toUpperCase()}</span>`;
+	document.getElementById('mcqTopic').textContent = `${mcqState.topic} MCQ`;
 
 	if (mcqState.index < mcqState.questions.length - 1) {
 		mcqState.index++;
@@ -157,9 +141,11 @@ function nextMCQ() {
 function rebuildUpcomingQuestions() {
 	const remainingCount = mcqState.questions.length - mcqState.index - 1;
 	if (remainingCount <= 0) return;
-	const upcoming = buildQuestionSet(mcqState.topic, remainingCount, mcqState.difficulty, mcqState.sourceFilter);
+	let upcoming = buildQuestionSet(mcqState.topic, remainingCount, mcqState.difficulty, mcqState.sourceFilter);
+	const seen = new Set(mcqState.questions.map(q => q.q));
+	upcoming = upcoming.filter(q => !seen.has(q.q));
 	if (upcoming.length < remainingCount) {
-		alert('Not enough questions at this difficulty. The current queue will continue.');
+		// Not enough unseen questions left: keep the current queue as-is.
 		return;
 	}
 	mcqState.questions = [...mcqState.questions.slice(0, mcqState.index + 1), ...upcoming];
@@ -172,7 +158,7 @@ function submitMCQ() {
 	let correct = 0; let wrong = 0; let skipped = 0; const breakdown = [];
 	mcqState.questions.forEach((q, idx) => {
 		const sel = mcqState.answers[idx];
-		if (sel === null) { skipped++; }
+		if (sel === null) { skipped++; trackMistake(q, mcqState.topic); }
 		else if (sel === q.answer) { correct++; }
 		else { wrong++; trackMistake(q, mcqState.topic); }
 		breakdown.push({
@@ -191,7 +177,7 @@ function submitMCQ() {
 	const rows = breakdown.map((item, i) => {
 		const selText = item.selected === null ? 'Not answered' : `${String.fromCharCode(65 + item.selected)}. ${item.options[item.selected]}`;
 		const correctText = `${String.fromCharCode(65 + item.correct)}. ${item.options[item.correct]}`;
-		const status = item.selected === item.correct ? '<span class="pill green">Correct</span>' : '<span class="pill red">Wrong</span>';
+		const status = item.selected === null ? '<span class="pill">Skipped</span>' : item.selected === item.correct ? '<span class="pill green">Correct</span>' : '<span class="pill red">Wrong</span>';
 		return `<div class="explain"><div><strong>Q${i + 1}.</strong> ${item.q}</div><div>${status} | Your: ${selText} | Key: ${correctText}</div><div>${item.explain}</div></div>`;
 	}).join('');
 
@@ -258,14 +244,14 @@ function closeMCQ() {
 }
 
 function persistMcqStats(topic, correct, total) {
-	const data = JSON.parse(localStorage.getItem(mcqStatsKey) || '{}');
+	const data = readJSON(mcqStatsKey, {});
 	const prev = data[topic] || { correct: 0, total: 0 };
 	data[topic] = { correct: prev.correct + correct, total: prev.total + total };
 	localStorage.setItem(mcqStatsKey, JSON.stringify(data));
 }
 
 function computeWeakAreas() {
-	const data = JSON.parse(localStorage.getItem(mcqStatsKey) || '{}');
+	const data = readJSON(mcqStatsKey, {});
 	const entries = Object.entries(data).map(([topic, stats]) => {
 		const acc = stats.total ? Math.round((stats.correct / stats.total) * 100) : 0;
 		return { topic, acc, total: stats.total };
@@ -276,7 +262,7 @@ function computeWeakAreas() {
 
 function updateWeakAreaWidgets() {
 	const weakList = computeWeakAreas();
-	const data = JSON.parse(localStorage.getItem(mcqStatsKey) || '{}');
+	const data = readJSON(mcqStatsKey, {});
 	const totals = Object.values(data).reduce((acc, cur) => {
 		acc.correct += cur.correct || 0; acc.total += cur.total || 0; return acc;
 	}, { correct: 0, total: 0 });
@@ -300,24 +286,48 @@ function startMock() {
 }
 
 function showAnalysis() {
+	// Render the analysis into the Section Analysis card + dashboard on the
+	// page instead of a native alert (B4).
 	const weakList = computeWeakAreas();
-	alert(`Recent practice accuracy: ${document.getElementById('dashAccuracy').textContent}\nWeak: ${weakList[0] || 'None detected'}\nTip: attempt a timed Quick Mix mock.`);
+	const accuracy = document.getElementById('dashAccuracy')
+		? document.getElementById('dashAccuracy').textContent : '—';
+	const note = document.getElementById('analysisNote');
+	if (note) {
+		note.textContent = `Recent practice accuracy: ${accuracy}. Weak: ${weakList[0] || 'None detected'}. Tip: attempt a timed Quick Mix mock.`;
+		note.classList.add('is-visible');
+	}
+	const dashboard = document.querySelector('.dashboard');
+	if (dashboard) dashboard.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 function startMCQ(topic, count, startDifficulty = 'medium', sourceFilter = 'mixed') {
 	const chosenFilter = sourceFilter || mcqState.sourceFilter || 'mixed';
 	const sourceCounts = getSourceCounts(topic);
 	if (chosenFilter !== 'mixed' && sourceCounts[chosenFilter] === 0) {
-		alert(`No ${chosenFilter} questions are available for ${topic}.`);
+		// Show the empty state inside the quiz modal instead of an alert (B4).
+		document.getElementById('mcqTopic').textContent = `${topic} MCQ`;
+		document.getElementById('mcqBody').innerHTML = `<div class="empty-notebook"><h3>No ${chosenFilter} questions are available for ${topic} yet.</h3><p>Try the Mixed source instead — it includes every question for this topic.</p></div>`;
+		const modal = document.getElementById('mcqModal');
+		if (modal) { modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); }
+		document.body.classList.add('ui-locked');
+		document.getElementById('mcqNextBtn').classList.add('is-hidden');
 		return;
 	}
 	const questions = buildQuestionSet(topic, count, startDifficulty, chosenFilter);
+	if (!questions.length) {
+		document.getElementById('mcqTopic').textContent = `${topic} MCQ`;
+		document.getElementById('mcqBody').innerHTML = '<div class="empty-notebook"><h3>No questions available for this topic yet.</h3><p>Try another topic — this one has no question set yet.</p></div>';
+		const modal = document.getElementById('mcqModal');
+		if (modal) { modal.classList.add('is-open'); modal.setAttribute('aria-hidden', 'false'); }
+		document.getElementById('mcqNextBtn').classList.add('is-hidden');
+		return;
+	}
 	mcqState = {
 		topic,
 		questions,
 		answers: Array(questions.length).fill(null),
 		index: 0,
-		remaining: Math.max(1, count) * 60,
+		remaining: Math.max(1, questions.length) * 60,  // actual questions, not requested count
 		timerId: mcqState.timerId ? clearInterval(mcqState.timerId) : null,
 		difficulty: startDifficulty,
 		consecutiveWrong: 0,
@@ -326,7 +336,7 @@ function startMCQ(topic, count, startDifficulty = 'medium', sourceFilter = 'mixe
 		count
 	};
 
-	document.getElementById('mcqTopic').innerHTML = `${topic} MCQ <span class="difficulty-indicator difficulty-${startDifficulty}">${getDifficultyEmoji(startDifficulty)} ${startDifficulty.toUpperCase()}</span>`;
+	document.getElementById('mcqTopic').textContent = `${topic} MCQ`;
 	document.getElementById('mcqSubmitBtn').dataset.action = 'submit-mcq';
 	document.getElementById('mcqSubmitBtn').textContent = 'Submit';
 	const modal = document.getElementById('mcqModal');
@@ -377,7 +387,7 @@ const mistakeNotebookKey = 'mistake-notebook';
 const conceptThreshold = 3;
 
 function getMistakeNotebook() {
-	return JSON.parse(localStorage.getItem(mistakeNotebookKey) || '{}');
+	return readJSON(mistakeNotebookKey, {});
 }
 
 function saveMistakeNotebook(notebook) {
@@ -387,7 +397,7 @@ function saveMistakeNotebook(notebook) {
 
 export function trackMistake(question, topic) {
 	const notebook = getMistakeNotebook();
-	const key = question.q.substring(0, 50);
+	const key = topic + '|' + question.q;
 
 	if (!notebook[key]) {
 		notebook[key] = {
@@ -416,9 +426,9 @@ function extractConcept(question) {
 	return question.explain ? question.explain.substring(0, 30) : 'General';
 }
 
-export function checkRepeatedMistake(question) {
+export function checkRepeatedMistake(question, topic) {
 	const notebook = getMistakeNotebook();
-	const key = question.q.substring(0, 50);
+	const key = topic + '|' + question.q;
 	if (notebook[key] && notebook[key].count >= conceptThreshold) {
 		showConceptPopup(notebook[key].concept, notebook[key].topic);
 	}
@@ -446,10 +456,13 @@ function closeConceptPopup() {
 }
 
 function reviseNow() {
-	closeConceptPopup();
-	if (window.closeMCQ) window.closeMCQ();
+	// Show the revision tip inside the concept popup itself instead of an
+	// alert (B4). The popup stays open; the user dismisses it with "Later".
 	const topic = document.getElementById('conceptPopup')?.dataset?.topic || '';
-	alert(`📖 Revision Tip: Review the notes for "${topic}" and focus on the concept highlighted. Then retry the MCQ!`);
+	const title = document.getElementById('conceptTitle');
+	const message = document.getElementById('conceptMessage');
+	if (title) title.textContent = '📖 Revision Tip';
+	if (message) message.innerHTML = `Review the notes for <strong>"${topic}"</strong> and focus on the concept highlighted above. Then retry the MCQ!`;
 }
 
 function openMistakeNotebook() {
