@@ -1,3 +1,50 @@
+# Anushilon — Shared Agent Handoff
+
+> **This file is the coordination point between two AI agents working on Anushilon:**
+> - **Rumi (Muse)** — remote agent. Works through GitHub (repo `Code-Rif/RIfads-Demy`), pushes commits, manages deployment, database seeds and question imports.
+> - **Codex (VS Code agent)** — local agent. Works in Rif's local folder `E:\PROJECT 2 DEMY`. **Codex never commits or pushes** (Rif's rule). It leaves changes in the working tree for review.
+> - **Rif** — owner. Approves commits, runs anything credentials-bound (Supabase dashboard, GitHub settings), and is the bridge between the agents.
+>
+> **The loop for every session (both agents):**
+> 1. `git pull` first — never edit on a stale tree.
+> 2. Read this file's latest session log (below) and `docs/muse-tasks.md` before touching code.
+> 3. One writer at a time: if the latest log entry says a file is in progress by the other agent, do not edit that file.
+> 4. Verify, don't trust: inspect the actual files before accepting any claim in this log (including Rumi's).
+> 5. End of session: append a log entry (newest on top) and update task statuses in `docs/muse-tasks.md`. Append only — never rewrite or delete earlier entries.
+>
+> **Log entry format:** `## YYYY-MM-DD — <Agent> — <short title>` then: What changed / Files modified / Tests performed / Remaining issues / Next step.
+
+---
+
+## 2026-12-03 — Rumi — Final build shipped, site live, v2 database started
+
+**What changed**
+- Final v1 build pushed to GitHub (commit `c04fde4f`, on top of Rif's `c41932e`): difficulty badge removed (labels were invented by position), all `alert()` calls removed (analysis renders in-dashboard, login errors inline in the modal), mid-quiz crash on a wrong answer fixed, README.md added.
+- This resolves the product-integrity queue listed in the 2026-12-02 handoff below (its section 8): fake dashboard estimates (A2) removed earlier in the P0 build; skipped questions now tracked as Skipped in the Mistake Notebook (A3); Coaching/AI source filter fixed for all 354 questions (A4); timer uses the real question count (A5); dummy fallback question removed (A6); crash-safe localStorage reads (B3); dead IT catalog export and empty folders removed (C1); homepage stat corrected 28 → 25 (C6).
+- The `file:///E:/...` PDF button (A1) is now an honest "PDF নোটস — coming soon" button with a TODO where Rif's Google Drive link goes. It is NOT fully closed until Rif provides the link (task T3).
+- Site is LIVE via GitHub Pages from `main` / root: https://code-rif.github.io/RIfads-Demy/ — homepage, bcs, bank, bank-mcqs, CSS, JS and images all verified HTTP 200 by Rumi on 2026-12-03.
+- v2 (dynamic) started: Supabase project "Anushilon" created by Rif; `SCHEMA.sql` (profiles, topics, questions, quiz_attempts, attempt_answers, mistakes, lesson_progress + RLS) applied successfully by Rif in the SQL Editor (screenshot-verified). Seed files prepared by Rumi: `seed.sql` = 452 questions (354 Bank + 98 library), `seed-sondhi.sql` = 33 সন্ধি questions imported from Rif's P2A Lecture 6 PDFs (5 real BCS exam questions + 28 converted from Part 2 worked examples). Seeds are NOT yet run — see tasks T2.
+- v2 app repo is the separate `Code-Rif/Anushilan` (Next.js 16 + Supabase; auth already works; dashboard has empty states the DB will fill). v1 in this repo stays the live deadline version.
+
+**Files modified (final build commit c04fde4f)**
+- `bank.html`, `index.html`, `README.md` (new), `assets/js/auth.js`, `assets/js/data/questionBank.js`, `assets/js/lessons.js`, `assets/js/mcq/mcq-core.js`, `assets/js/pages/bank.js`, `assets/js/progress.js`, `assets/css/components.css`, `assets/css/pages/bank.css`, `assets/css/pages/index.css`
+
+**Tests performed**
+- All 14 JS files pass syntax check; all 4 pages serve HTTP 200 locally and on the live Pages URL; question counts unchanged (354 Bank / 98 library); zero `file:///` links and zero `alert(` remain in the active code.
+
+**Remaining issues**
+- Rif's local folder may be BEHIND origin by the final-build commit — `git pull` before any local editing (task T1).
+- Plain-text demo passwords remain (documented demo limitation in README); a visible demo-only UI notice is task T8, needs Rif's approval.
+- 360px phone check of the live site still to be done by Rif (T4).
+- Sondhi answers flagged for Rif's verification: দ্বৈপায়ন, অপরাপর, আন্না (T9).
+
+**Next step**
+- Codex first session = task T6 (pull, read, verify, log — no code changes).
+
+---
+
+# Previous handoff (2026-12-02, historical — its section 8 queue is resolved above)
+
 # Anushilon Project Handoff for Claude
 
 Updated: 2026-12-02 (Asia/Dhaka)
