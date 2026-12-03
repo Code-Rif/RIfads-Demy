@@ -1100,3 +1100,15 @@ body.an-index .footer .an-brand small,body.an-index .footer-links a,body.an-inde
 /* Inline auth errors (replaces alert() popups in auth.js). */
 .auth-error { display: none; margin: 0 0 1rem; color: #b91c1c; font-weight: 600; font-size: 0.95rem; }
 .auth-error.is-visible { display: block; }
+
+/* Bank banner (2026-12-03): the Bank card now uses Rif's designed banner,
+   which contains its own text — show it in full and remove the card's
+   built-in overlay icon/text, dark gradient and sheen from that card only. */
+body.an-index .course-card:nth-child(2) .course-image {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 1672 / 941;
+}
+body.an-index .course-card:nth-child(2) .course-image > * { display: none; }
+body.an-index .course-card:nth-child(2) .course-image::after { background: none; }
+body.an-index .course-card:nth-child(2) .course-image::before { display: none; }
