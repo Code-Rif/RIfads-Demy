@@ -896,7 +896,7 @@ body.an-index .course-image::after {
     background: linear-gradient(135deg, rgba(5,20,55,.76), rgba(37,99,235,.32));
 }
 body.an-index .course-card:nth-child(1) .course-image { background-image: url('../../images/bcs-course.webp'); }
-body.an-index .course-card:nth-child(2) .course-image { background-image: url('../../images/bank-course.webp'); }
+body.an-index .course-card:nth-child(2) .course-image { background-image: url('../../images/bank-course.webp?v=2'); }
 body.an-index .course-image > * { position: relative; z-index: 1; }
 body.an-index .course-image .an-icon { color: #a5f3fc; }
 body.an-index .course-image .an-icon {
